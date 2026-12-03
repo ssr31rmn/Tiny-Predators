@@ -824,8 +824,8 @@ arena.
 -   **Estimasi:** 3--4 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-012, TP-013, TP-011
--   **Status:** In Progress
--   **Catatan:** Implementasi chase memakai detection radius 5, chase speed 3, dan interval scan 0.25 detik sebagai baseline sementara. Perlu verifikasi Play Mode sebelum task ditandai Done.
+-   **Status:** Done
+-   **Catatan:** Implementasi chase memakai detection radius 5, chase speed 3, dan interval scan 0.25 detik sebagai baseline sementara. Verifikasi Play Mode mengonfirmasi Medium Fish memilih target lebih kecil, mengabaikan target setara/lebih besar, dan melepas pengejaran saat target keluar dari radius.
 
 **Tujuan:** Medium Fish bergerak bebas dan mengejar ikan yang lebih
 kecil ketika target berada dalam jangkauan.
@@ -857,8 +857,8 @@ dengan benar.
 -   **Estimasi:** 3--5 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-012, TP-013, TP-017
--   **Status:** In Progress
--   **Catatan:** Baseline prototipe: detection radius 6, chase speed 3.5, dan interval scan 0.25 detik. Nilai ini perlu diuji dan diseimbangkan.
+-   **Status:** Done
+-   **Catatan:** Baseline prototipe: detection radius 6, chase speed 3.5, dan interval scan 0.25 detik. Verifikasi Play Mode mengonfirmasi Predator bergerak saat tidak ada target valid, mengejar Player yang lebih kecil, mengabaikan Player setara/lebih besar, menghentikan pengejaran saat Player di luar jangkauan atau mati, dan memicu kematian Player ketika ukuran Predator lebih besar.
 
 **Tujuan:** Membuat Predator menjadi ancaman utama bagi Player.
 
