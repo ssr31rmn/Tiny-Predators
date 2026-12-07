@@ -13,6 +13,7 @@ public class PredatorAI : MonoBehaviour
     private PlayerController target;
     private float nextTargetCheckTime;
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
+    private ContactFilter2D contactFilter;
 
     public PlayerController CurrentTarget => target;
     public bool IsChasing => target != null;
@@ -21,6 +22,9 @@ public class PredatorAI : MonoBehaviour
     {
         fish = GetComponent<Fish>();
         fishMovement = GetComponent<FishMovement>();
+        contactFilter = new ContactFilter2D();
+        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
+        contactFilter.useTriggers = true;
     }
 
     private void OnEnable()
@@ -76,9 +80,6 @@ public class PredatorAI : MonoBehaviour
 
     private PlayerController FindNearestValidTarget()
     {
-        ContactFilter2D contactFilter = new ContactFilter2D();
-        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
-        contactFilter.useTriggers = true;
         int colliderCount = Physics2D.OverlapCircle(
             transform.position,
             detectionRadius,

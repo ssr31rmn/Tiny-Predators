@@ -357,12 +357,12 @@ MonoBehaviour:
   smallFishPrefab: {fileID: 9068556522060888196, guid: 1ff855d8d4a1fd04798d0623fc4e90b5, type: 3}
   mediumFishPrefab: {fileID: 8949585375171233908, guid: f5cfaf46f8e6c314f9d838fa318fba40, type: 3}
   predatorPrefab: {fileID: 3802860303599339290, guid: 3c4721692fd4ea342a1ff6f8bf6ed913, type: 3}
-  smallFishWeight: 60
-  mediumFishWeight: 30
+  smallFishWeight: 65
+  mediumFishWeight: 25
   predatorWeight: 10
   initialFishCount: 8
   maximumFishCount: 16
-  spawnInterval: 2.5
+  spawnInterval: 2
   spawnAreaMinimum: {x: -8, y: -4.5}
   spawnAreaMaximum: {x: 8, y: 4.5}
   minimumDistanceFromPlayer: 2
@@ -706,6 +706,7 @@ GameObject:
   - component: {fileID: 815971745}
   - component: {fileID: 815971746}
   - component: {fileID: 815971747}
+  - component: {fileID: 815971748}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -802,6 +803,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c2ad205a92475eabce9ac3857df2b1, type: 3}
   m_Name: ""
   m_EditorClassIdentifier: Assembly-CSharp::GameEndScreen
+--- !u!114 &815971748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f64789a0b1c2d3e4f5a603, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayAudioFeedback
+  gameManager: {fileID: 815971742}
+  interactionDetector: {fileID: 0}
+  playerGrowth: {fileID: 0}
+  sfxVolume: 0.4
+  enableEatBurstVisual: 1
 --- !u!114 &1301774649 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6102000000000000004, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
