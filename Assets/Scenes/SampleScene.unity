@@ -691,6 +691,128 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &815971740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 815971741}
+  - component: {fileID: 815971742}
+  - component: {fileID: 815971743}
+  - component: {fileID: 815971744}
+  - component: {fileID: 815971745}
+  - component: {fileID: 815971746}
+  - component: {fileID: 815971747}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &815971741
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &815971742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00f0bea0ac80478c9b8accd60974d193, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  initialState: 0
+  playerHealth: {fileID: 1301774649}
+--- !u!114 &815971743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88bb388266ff4fbba2d0a2ffb97d7345, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveModeController
+--- !u!114 &815971744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e5a0b7f36f447e1a694b17d2da50c6a, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::EndlessModeController
+--- !u!114 &815971745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f61be4b62e84b9a966a93bca9a68f71, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayHUD
+--- !u!114 &815971746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb3dd5125474fda9d22ea7ba216af7f, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+--- !u!114 &815971747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815971740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49c2ad205a92475eabce9ac3857df2b1, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::GameEndScreen
+--- !u!114 &1301774649 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6102000000000000004, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
+  m_PrefabInstance: {fileID: 4019288770378772156}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93d2e2f50d3a4f23acb6e5c7d91f4028, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &1369036219
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,3 +1050,4 @@ SceneRoots:
   - {fileID: 185668601}
   - {fileID: 1558310665}
   - {fileID: 488214273}
+  - {fileID: 815971741}
