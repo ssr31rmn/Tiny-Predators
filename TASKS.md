@@ -933,7 +933,8 @@ permainan.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** Gameplay / UI & Integration
 -   **Dependensi:** TP-016, TP-017
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** GameManager mengelola state Main Menu, Playing, Paused, Victory, dan Game Over; menyediakan transisi sesi, pause/resume, hasil akhir, dan kembali ke menu; serta menerima event kematian Player. Uji Play Mode mengonfirmasi transisi state, notifikasi, time scale pause/resume, PlayerDied menuju Game Over, dan penolakan transisi ganda.
 
 **Tujuan:** Menjadi pusat pengelolaan status permainan.
 
@@ -964,7 +965,8 @@ dapat dipanggil oleh sistem lain. - Tidak ada transisi state ganda.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** Gameplay
 -   **Dependensi:** TP-015, TP-022
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** Target Objective mengikuti `PlayerGrowth.MaximumSizeLevel` pada prefab Player (saat ini level 5). Uji Play Mode mengonfirmasi skor saja tidak memicu Victory, pertumbuhan sebelum target tetap Playing, dan mencapai level 5 memicu satu Victory.
 
 **Tujuan:** Menyelesaikan permainan ketika Player mencapai target
 pertumbuhan.
@@ -993,7 +995,8 @@ diproses satu kali.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** Gameplay
 -   **Dependensi:** TP-016, TP-017, TP-022
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** `EndlessModeController` memulai sesi tanpa mengaktifkan Objective Mode dan mencatat skor akhir ketika sesi berakhir. Uji Play Mode mengonfirmasi skor direset, konsumsi ikan menaikkan skor, pertumbuhan sampai level maksimum tidak memicu Victory, dan kematian Player mengakhiri sesi dengan skor akhir tercatat satu kali.
 
 **Tujuan:** Membuat mode permainan tanpa target pertumbuhan akhir; sesi
 berakhir ketika Player mati.
@@ -1020,7 +1023,8 @@ Mode yang aktif di mode ini.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-022
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** Escape men-toggle Pause/Resume dan menjaga `Time.timeScale`; pemanggilan pause/resume ganda ditolak. Uji Play Mode mengonfirmasi restart dari Paused memuat ulang scene dengan Playing, Player hidup, size awal, skor/growth nol, dan time scale normal.
 
 **Tujuan:** Memberikan kontrol dasar terhadap sesi permainan.
 
@@ -1055,7 +1059,8 @@ yang cukup lengkap.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-015, TP-016, TP-022
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** `GameplayHUD` membuat Canvas Screen Space Overlay dengan Canvas Scaler dan menampilkan skor, level, serta progress dari event gameplay. Uji Play Mode pada 1280x720 mengonfirmasi HUD terbaca, skor dan growth diperbarui setelah ikan dimakan, fill bar menampilkan progress parsial yang benar, dan level maksimum ditampilkan tanpa memicu perubahan state game.
 
 **Tujuan:** Menampilkan informasi utama selama permainan.
 
@@ -1085,7 +1090,8 @@ UI sesuai dengan data gameplay. - Tampilan tetap terbaca.
 -   **Estimasi:** 3--4 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-022, TP-023, TP-024
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** `MainMenuController` menampilkan pilihan Objective dan Endless saat aplikasi dimulai dari `MainMenu`. Uji Play Mode pada 1280x720 mengonfirmasi menu dan EventSystem tampil, kedua tombol masing-masing memulai sesi yang sesuai, serta HUD muncul saat Playing.
 
 **Tujuan:** Memberikan titik masuk permainan dan pemilihan mode.
 
@@ -1115,7 +1121,8 @@ dipilih. - Tombol menjalankan fungsi yang benar.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-022, TP-023, TP-024
--   **Status:** Not Started
+-   **Status:** Done
+-   **Catatan:** `GameEndScreen` menampilkan panel Victory/Game Over yang saling eksklusif beserta skor akhir, tombol Restart sesuai mode, dan Main Menu. Uji Play Mode mengonfirmasi Victory saat target Objective tercapai, Game Over pada kedua mode, skor akhir sesuai, restart Objective kembali ke level awal, dan Main Menu memuat ulang state Player; Main Menu serta layar akhir menghentikan simulasi gameplay.
 
 **Tujuan:** Memberikan umpan balik yang jelas ketika sesi berakhir.
 
