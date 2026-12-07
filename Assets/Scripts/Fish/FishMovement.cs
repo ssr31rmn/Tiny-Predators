@@ -8,6 +8,9 @@ public class FishMovement : MonoBehaviour
     [SerializeField, Min(0f)] private float fleeDetectionRadius = 3.5f;
     [SerializeField, Min(0f)] private float fleeSpeed = 2.5f;
     [SerializeField, Min(0.05f)] private float threatCheckInterval = 0.25f;
+    [SerializeField] private bool enableSeparation;
+    [SerializeField, Min(0.1f)] private float separationRadius = 1.2f;
+    [SerializeField, Range(0f, 1.5f)] private float separationStrength = 0.6f;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     private Rigidbody2D rigidbody2D;
@@ -21,6 +24,8 @@ public class FishMovement : MonoBehaviour
     private bool isFleeing;
     private bool hasMovementOverride;
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
+    private ContactFilter2D contactFilter;
+    private Vector2 separationOffset;
 
     public bool IsFleeing => isFleeing;
     public bool HasMovementOverride => hasMovementOverride;
@@ -29,6 +34,9 @@ public class FishMovement : MonoBehaviour
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
         fish = GetComponent<Fish>();
+        contactFilter = new ContactFilter2D();
+        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
+        contactFilter.useTriggers = true;
 
         if (spriteRenderer == null)
         {
@@ -61,6 +69,10 @@ public class FishMovement : MonoBehaviour
         Vector2 direction = isFleeing
             ? fleeDirection
             : hasMovementOverride ? overrideDirection : moveDirection;
+        if (!isFleeing && !hasMovementOverride && enableSeparation && separationOffset.sqrMagnitude > 0.0001f)
+        {
+            direction = (direction + separationOffset * separationStrength).normalized;
+        }
         float speed = isFleeing
             ? fleeSpeed
             : hasMovementOverride ? overrideSpeed : fish.MoveSpeed;
@@ -116,17 +128,20 @@ public class FishMovement : MonoBehaviour
 
     private void RefreshThreatResponse()
     {
-        ContactFilter2D contactFilter = new ContactFilter2D();
-        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
-        contactFilter.useTriggers = true;
+        float queryRadius = enableSeparation
+            ? Mathf.Max(fleeDetectionRadius, separationRadius)
+            : fleeDetectionRadius;
         int colliderCount = Physics2D.OverlapCircle(
             transform.position,
-            fleeDetectionRadius,
+            queryRadius,
             contactFilter,
             nearbyColliders);
 
         float nearestThreatDistanceSquared = float.PositiveInfinity;
         Vector2 nearestThreatPosition = Vector2.zero;
+        Vector2 accumulatedSeparation = Vector2.zero;
+        float separationRadiusSquared = separationRadius * separationRadius;
+        float fleeRadiusSquared = fleeDetectionRadius * fleeDetectionRadius;
 
         for (int i = 0; i < colliderCount; i++)
         {
@@ -137,24 +152,43 @@ public class FishMovement : MonoBehaviour
                 && nearbyPlayer.IsAlive
                 && FishSizeRules.CanEat(nearbyPlayer.SizeLevel, fish.SizeLevel))
             {
-                UpdateNearestThreat(
-                    nearbyPlayer.transform.position,
-                    ref nearestThreatDistanceSquared,
-                    ref nearestThreatPosition);
+                float playerDistSq = ((Vector2)transform.position - (Vector2)nearbyPlayer.transform.position).sqrMagnitude;
+                if (playerDistSq <= fleeRadiusSquared)
+                {
+                    UpdateNearestThreat(
+                        nearbyPlayer.transform.position,
+                        ref nearestThreatDistanceSquared,
+                        ref nearestThreatPosition);
+                }
                 continue;
             }
 
             Fish nearbyFish = nearbyCollider.GetComponentInParent<Fish>();
-            if (nearbyFish != null
-                && nearbyFish != fish
-                && FishSizeRules.CanEat(nearbyFish.SizeLevel, fish.SizeLevel))
+            if (nearbyFish != null && nearbyFish != fish)
             {
-                UpdateNearestThreat(
-                    nearbyFish.transform.position,
-                    ref nearestThreatDistanceSquared,
-                    ref nearestThreatPosition);
+                Vector2 toSelf = (Vector2)transform.position - (Vector2)nearbyFish.transform.position;
+                float distSq = toSelf.sqrMagnitude;
+
+                if (FishSizeRules.CanEat(nearbyFish.SizeLevel, fish.SizeLevel) && distSq <= fleeRadiusSquared)
+                {
+                    UpdateNearestThreat(
+                        nearbyFish.transform.position,
+                        ref nearestThreatDistanceSquared,
+                        ref nearestThreatPosition);
+                }
+                else if (enableSeparation
+                    && nearbyFish.Category == fish.Category
+                    && distSq > 0.0001f
+                    && distSq <= separationRadiusSquared)
+                {
+                    accumulatedSeparation += toSelf / Mathf.Sqrt(distSq);
+                }
             }
         }
+
+        separationOffset = accumulatedSeparation.sqrMagnitude > 0.0001f
+            ? accumulatedSeparation.normalized
+            : Vector2.zero;
 
         isFleeing = !float.IsPositiveInfinity(nearestThreatDistanceSquared);
         if (isFleeing)

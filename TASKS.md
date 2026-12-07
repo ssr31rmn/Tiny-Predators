@@ -1357,7 +1357,8 @@ terhadap fitur inti.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** Gameplay / AI & World
 -   **Dependensi:** TP-035
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Penyesuaian bobot spawn awal `FishSpawner` di `SampleScene.unity`: `smallFishWeight` `60 -> 65`, `mediumFishWeight` `30 -> 25`, `predatorWeight` tetap `10`, dan `spawnInterval` `2.5s -> 2.0s` agar fase awal lebih lancar namun Predator tetap menantang (kecepatan Player `5` > Predator chase `3.5`). Menunggu verifikasi Play Mode.
 
 **Tujuan:** Menyesuaikan kesulitan dan tempo permainan.
 
@@ -1380,7 +1381,8 @@ ada perubahan balancing yang merusak aturan ukuran.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-035
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Ditambahkan `GameplayAudioFeedback` pada `GameManager` di `SampleScene.unity` dengan SFX prosedural (makan, naik level, Victory, Game Over) dan efek visual `EatBurstFX` singkat saat ikan dimangsa, dipicu 1x per event tanpa dependensi aset audio eksternal. Menunggu verifikasi Play Mode.
 
 **Tujuan:** Menambahkan umpan balik audiovisual pada aksi penting.
 
@@ -1405,7 +1407,8 @@ visual yang hilang.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** AI & World / UI & Integration
 -   **Dependensi:** TP-035
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** `ContactFilter2D` di-cache sekali di `Awake()`/`Start()` pada `FishMovement`, `MediumFishAI`, `PredatorAI`, dan `FishSpawner`, serta `Physics2D.SyncTransforms()` di `FishSpawner.TryFindSpawnPosition` dipindahkan ke luar loop percobaan. Tidak ada pencarian objek global di `Update()`. Menunggu verifikasi Play Mode.
 
 **Tujuan:** Menjaga game tetap responsif pada target PC.
 
@@ -1429,7 +1432,8 @@ mengganggu. - Tidak ada optimasi berisiko yang merusak sistem.
 -   **Estimasi:** 3--6 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-035
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Ditambahkan perilaku separation ringan opsional (`enableSeparation = true`, `separationRadius = 1.2`, `separationStrength = 0.6`) di `FishMovement` khusus `SmallFish.prefab` menggunakan buffer `nearbyColliders` yang sudah ada agar ikan kecil tidak menumpuk. Menunggu verifikasi Play Mode.
 
 **Tujuan:** Menambah variasi gerak ikan jika seluruh fitur wajib telah
 stabil.
@@ -1461,7 +1465,8 @@ menyiapkan seluruh bahan pengumpulan.
 -   **Estimasi:** 1--2 jam
 -   **Peran yang disarankan:** UI & Integration
 -   **Dependensi:** TP-035
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** `EditorBuildSettings.asset` terverifikasi memuat `Assets/Scenes/SampleScene.unity` (`enabled: 1`). `ProjectSettings/ProjectSettings.asset` diperbarui: `productName = "Tiny Predators"`, `companyName = "Tiny Predators Team"`, resolusi default `1920x1080` (`fullscreenMode: 1`), `activeInputHandler: 2` dipertahankan. Siap untuk uji Windows Build (TP-041).
 
 **Tujuan:** Menyiapkan konfigurasi build final.
 
