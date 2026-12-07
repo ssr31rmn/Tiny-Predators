@@ -1148,7 +1148,8 @@ akhir ditampilkan dengan benar. - Tombol navigasi bekerja.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-008
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** `SampleScene.unity` memiliki `ArenaBounds` (4 dinding `BoxCollider2D`), `UnderwaterBackground` (`sortingOrder = -100`, skala diperbarui ke `1.25` agar menutup penuh kamera ortografis ukuran 5), dan `UnderwaterAmbience` (gelembung dekoratif non-kolisi di `sortingOrder = -50`). `PlayerController` diperbarui memakai `Rigidbody2D.MovePosition` di `FixedUpdate()` agar tabrakan dengan batas arena stabil. Menunggu verifikasi Play Mode di Unity Editor.
 
 **Tujuan:** Membuat satu arena bawah laut yang menjadi area permainan.
 
@@ -1178,7 +1179,8 @@ berfungsi. - Objek gameplay terlihat jelas.
 -   **Estimasi:** 3--6 jam
 -   **Peran yang disarankan:** UI & Integration / AI & World
 -   **Dependensi:** TP-005, TP-010, TP-029
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Sprite ikan konsisten terpasang pada `Player.prefab` (`fish_red_outline`), `SmallFish.prefab` (`fish_blue_outline`), `MediumFish.prefab` (`fish_orange_outline`), dan `Predator.prefab` (`fish_grey_long_a_outline`). Ditambahkan `FishSwimAnimation` pada keempat prefab untuk animasi berenang prosedural ringan serta `PlayerGrowth` kini memperbarui skala visual sesuai `sizeLevel` tanpa mengubah aturan gameplay. Sumber aset dicatat di `ASSET_CREDITS.md`. Menunggu verifikasi Play Mode di Unity Editor.
 
 **Tujuan:** Mengganti placeholder dengan aset visual yang sesuai
 identitas game.
@@ -1219,7 +1221,8 @@ berjalan dari awal hingga akhir.
 -   **Estimasi:** 3--5 jam
 -   **Peran yang disarankan:** Seluruh anggota
 -   **Dependensi:** TP-013 sampai TP-030
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Seluruh komponen di `SampleScene.unity` (`GameManager`, `ObjectiveModeController`, `EndlessModeController`, `GameplayHUD`, `MainMenuController`, `GameEndScreen`, `FishSpawner`, `ArenaBounds`, `Player`) telah terhubung dan `PlayerController` kini mengabaikan input saat `Time.timeScale <= 0` (MainMenu/Paused/Victory/GameOver). Kompilasi `dotnet build Assembly-CSharp.csproj --no-restore` lolos tanpa warning/error; pengujian alur penuh di Unity Play Mode menunggu verifikasi tim.
 
 **Tujuan:** Memastikan seluruh komponen game bekerja sebagai satu alur.
 
