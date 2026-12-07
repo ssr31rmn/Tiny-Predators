@@ -1249,7 +1249,8 @@ referensi penting yang hilang. - Alur permainan dapat diselesaikan.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** Gameplay / QA
 -   **Dependensi:** TP-031
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Audit kode aturan ukuran, `Fish.TryConsume()`, `PlayerGrowth`, dan `ScoreManager` dicatat di `TEST_REPORT.md`. Ditambahkan guard `!player.IsAlive` di `FishInteractionDetector.DetectFish`. Menunggu verifikasi Play Mode di Unity Editor.
 
 **Tujuan:** Memastikan aturan ukuran, skor, dan pertumbuhan tidak saling
 bertentangan.
@@ -1273,7 +1274,8 @@ Aturan ukuran tetap benar setelah Player tumbuh.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** AI & World / QA
 -   **Dependensi:** TP-031
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Audit kode `FishMovement`, `MediumFishAI`, `PredatorAI`, dan `FishSpawner` dicatat di `TEST_REPORT.md`. Menunggu verifikasi Play Mode di Unity Editor.
 
 **Tujuan:** Memastikan perilaku ikan dan spawning stabil.
 
@@ -1296,7 +1298,8 @@ yang belum ditangani.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** UI & Integration / QA
 -   **Dependensi:** TP-031
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Audit alur `GameManager`, `ObjectiveModeController`, `EndlessModeController`, `MainMenuController`, `GameplayHUD`, dan `GameEndScreen` dicatat di `TEST_REPORT.md`. Menunggu verifikasi Play Mode di Unity Editor.
 
 **Tujuan:** Memastikan alur Objective Mode dan Endless Mode berbeda
 sesuai desain.
@@ -1321,7 +1324,8 @@ pertumbuhan dari sesi sebelumnya.
 -   **Estimasi:** 4--6 jam
 -   **Peran yang disarankan:** Seluruh anggota
 -   **Dependensi:** TP-032, TP-033, TP-034
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Perbaikan edge-case `!player.IsAlive` pada `FishInteractionDetector` dan kompilasi `dotnet build Assembly-CSharp.csproj --no-restore` lolos tanpa warning/error. Rincian daftar uji dan catatan bug ada di `TEST_REPORT.md`; regresi Play Mode di Unity Editor menunggu verifikasi tim.
 
 **Tujuan:** Memperbaiki bug yang ditemukan dan memastikan perbaikan
 tidak merusak fitur lain.
