@@ -14,6 +14,8 @@ public class PlayerGrowth : MonoBehaviour
     public int GrowthPoints => growthPoints;
     public int GrowthPointsPerLevel => growthPointsPerLevel;
     public int MaximumSizeLevel => maximumSizeLevel;
+    public event System.Action<int> SizeLevelChanged;
+    public event System.Action GrowthChanged;
 
     private void Awake()
     {
@@ -55,21 +57,24 @@ public class PlayerGrowth : MonoBehaviour
         }
 
         growthPoints += contribution;
+        bool leveledUp = false;
 
         if (growthPoints >= growthPointsPerLevel)
         {
             growthPoints -= growthPointsPerLevel;
             player.IncreaseSizeLevel();
+            leveledUp = true;
 
             if (player.SizeLevel > maximumSizeLevel)
             {
                 growthPoints = 0;
             }
 
-            return true;
+            SizeLevelChanged?.Invoke(player.SizeLevel);
         }
 
-        return false;
+        GrowthChanged?.Invoke();
+        return leveledUp;
     }
 
     private void HandleFishConsumed(Fish fish)
