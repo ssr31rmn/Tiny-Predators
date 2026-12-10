@@ -172,7 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
   category: 0
-  sizeLevel: 1
+  sizeLevel: 0
   scoreValue: 10
   moveSpeed: 1.5
 --- !u!114 &6101000000000000001
