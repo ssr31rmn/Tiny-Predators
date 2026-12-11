@@ -85,6 +85,11 @@ public class FishInteractionDetector : MonoBehaviour
 
     private void DetectFish(Collider2D other)
     {
+        if (player == null || !player.IsAlive)
+        {
+            return;
+        }
+
         if (other.TryGetComponent(out Fish fish))
         {
             detectedFish = fish;
