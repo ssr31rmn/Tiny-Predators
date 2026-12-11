@@ -5,10 +5,12 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Transform visualRoot;
     [SerializeField, Min(0)] private int sizeLevel = 2;
 
     private Rigidbody2D rigidbody2D;
     private Vector2 pendingMovement;
+    private Vector3 visualRootScale;
 
     public int SizeLevel => sizeLevel;
     public bool IsAlive { get; private set; } = true;
@@ -30,6 +32,11 @@ public class PlayerController : MonoBehaviour
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        if (visualRoot != null)
+        {
+            visualRootScale = visualRoot.localScale;
         }
     }
 
@@ -57,7 +64,15 @@ public class PlayerController : MonoBehaviour
             ? input.normalized
             : input;
 
-        if (spriteRenderer != null)
+        if (visualRoot != null && pendingMovement.x != 0f)
+        {
+            float facing = pendingMovement.x < 0f ? -1f : 1f;
+            visualRoot.localScale = new Vector3(
+                Mathf.Abs(visualRootScale.x) * facing,
+                visualRootScale.y,
+                visualRootScale.z);
+        }
+        else if (spriteRenderer != null)
         {
             if (pendingMovement.x < 0f)
             {
