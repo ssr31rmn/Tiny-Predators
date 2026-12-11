@@ -1493,7 +1493,8 @@ tertinggal.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** UI & Integration / QA
 -   **Dependensi:** TP-040
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** Konfigurasi build siap dan `.gitignore` sudah mengabaikan folder `Builds/`. Langkah pembuatan dan pengujian executable `.exe` di luar Unity Editor didokumentasikan di `README.md` dan `FINAL_REVIEW.md`; menunggu eksekusi build dan uji `.exe` oleh tim di Unity/Windows.
 
 **Tujuan:** Menghasilkan executable game dan memeriksa game di luar
 Unity Editor.
@@ -1517,7 +1518,8 @@ diketahui.
 -   **Estimasi:** 2--3 jam
 -   **Peran yang disarankan:** UI & Integration / Seluruh anggota
 -   **Dependensi:** TP-041
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** `README.md` telah dibuat (deskripsi game, kontrol, versi Unity `6000.6.0f1`, cara menjalankan/build, struktur proyek) bersama `ASSET_CREDITS.md` dan `TEST_REPORT.md`. Menunggu pemeriksaan akhir tim serta lampiran folder build saat pengumpulan.
 
 **Tujuan:** Menyiapkan materi yang dibutuhkan untuk demonstrasi dan
 pengumpulan tugas.
@@ -1542,7 +1544,8 @@ demonstrasi siap.
 -   **Estimasi:** 1--2 jam
 -   **Peran yang disarankan:** Seluruh anggota
 -   **Dependensi:** TP-042
--   **Status:** Not Started
+-   **Status:** Review
+-   **Catatan:** `FINAL_REVIEW.md` telah disiapkan berisi ringkasan kelayakan, checklist verifikasi `.exe`, kriteria minimum, dan catatan keterbatasan secara transparan. Menunggu pengujian final build Windows dan merge PR ke `main` oleh tim.
 
 **Tujuan:** Memastikan hasil akhir sesuai scope dan siap
 didemonstrasikan.
