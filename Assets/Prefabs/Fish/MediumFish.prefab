@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8651277101868092827}
   - component: {fileID: 6101000000000000002}
   - component: {fileID: 6101000000000000004}
+  - component: {fileID: 6101000000000000007}
   m_Layer: 0
   m_Name: MediumFish
   m_TagString: Untagged
@@ -205,3 +206,20 @@ MonoBehaviour:
   detectionRadius: 5
   chaseSpeed: 3
   targetCheckInterval: 0.25
+--- !u!114 &6101000000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8949585375171233908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f64789a0b1c2d3e4f5a601, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishSwimAnimation
+  idleAmplitudeDegrees: 2
+  idleFrequency: 2.5
+  swimAmplitudeDegrees: 5.5
+  swimFrequency: 7
+  movingSpeedThreshold: 0.15
