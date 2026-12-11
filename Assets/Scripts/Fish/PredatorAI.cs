@@ -4,9 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(FishMovement))]
 public class PredatorAI : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float detectionRadius = 6f;
-    [SerializeField, Min(0f)] private float chaseSpeed = 3.5f;
-    [SerializeField, Min(0.05f)] private float targetCheckInterval = 0.25f;
+    [SerializeField, Min(0f)] private float detectionRadius = 3.5f;
+    [SerializeField, Min(0f)] private float chaseSpeed = 3f;
+    [SerializeField, Min(0.05f)] private float targetCheckInterval = 0.4f;
 
     private Fish fish;
     private FishMovement fishMovement;
