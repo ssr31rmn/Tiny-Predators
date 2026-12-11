@@ -79,6 +79,6 @@ public class PlayerGrowth : MonoBehaviour
 
     private void HandleFishConsumed(Fish fish)
     {
-        AddGrowth(fish.SizeLevel);
+        AddGrowth(Mathf.Max(1, fish.SizeLevel));
     }
 }
