@@ -21,6 +21,7 @@ public class FishSpawner : MonoBehaviour
 
     private readonly List<Fish> spawnedFish = new List<Fish>();
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
+    private ContactFilter2D contactFilter;
     private Camera mainCamera;
     private PlayerController player;
 
@@ -41,6 +42,10 @@ public class FishSpawner : MonoBehaviour
             enabled = false;
             return;
         }
+
+        contactFilter = new ContactFilter2D();
+        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
+        contactFilter.useTriggers = true;
 
         player = FindAnyObjectByType<PlayerController>();
         TrackExistingFish();
@@ -173,9 +178,7 @@ public class FishSpawner : MonoBehaviour
             return false;
         }
 
-        ContactFilter2D contactFilter = new ContactFilter2D();
-        contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
-        contactFilter.useTriggers = true;
+        Physics2D.SyncTransforms();
 
         for (int attempt = 0; attempt < placementAttempts; attempt++)
         {
@@ -191,7 +194,6 @@ public class FishSpawner : MonoBehaviour
                 continue;
             }
 
-            Physics2D.SyncTransforms();
             int overlapCount = Physics2D.OverlapCircle(
                 position,
                 minimumSeparationRadius,
