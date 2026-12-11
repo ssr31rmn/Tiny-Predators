@@ -1016,6 +1016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1558310665}
   - component: {fileID: 1558310666}
+  - component: {fileID: 1558310667}
   m_Layer: 0
   m_Name: UnderwaterBackground
   m_TagString: Untagged
@@ -1033,7 +1034,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 10}
-  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1098,6 +1099,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1558310667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558310664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f64789a0b1c2d3e4f5a602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderwaterAmbience
+  bubbleCount: 18
+  areaMinimum: {x: -8.5, y: -5.2}
+  areaMaximum: {x: 8.5, y: 5.2}
+  minRiseSpeed: 0.4
+  maxRiseSpeed: 1.1
+  minBubbleScale: 0.08
+  maxBubbleScale: 0.22
+  sortingOrder: -50
+  bubbleColor: {r: 0.78, g: 0.94, b: 1, a: 0.28}
 --- !u!1 &1879350861 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7672292416717120991, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}

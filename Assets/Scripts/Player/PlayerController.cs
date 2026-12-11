@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField, Min(0)] private int sizeLevel = 2;
 
     private Rigidbody2D rigidbody2D;
+    private Vector2 pendingMovement;
     private Vector3 visualRootScale;
 
     public int SizeLevel => sizeLevel;
@@ -41,8 +42,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (!IsAlive)
+        if (!IsAlive || Time.timeScale <= 0f)
         {
+            pendingMovement = Vector2.zero;
             return;
         }
 
@@ -58,13 +60,13 @@ public class PlayerController : MonoBehaviour
 
         Vector2 input = new Vector2(horizontal, vertical);
 
-        Vector2 movement = input.sqrMagnitude > 1f
+        pendingMovement = input.sqrMagnitude > 1f
             ? input.normalized
             : input;
 
-        if (visualRoot != null && movement.x != 0f)
+        if (visualRoot != null && pendingMovement.x != 0f)
         {
-            float facing = movement.x < 0f ? -1f : 1f;
+            float facing = pendingMovement.x < 0f ? -1f : 1f;
             visualRoot.localScale = new Vector3(
                 Mathf.Abs(visualRootScale.x) * facing,
                 visualRootScale.y,
@@ -72,18 +74,30 @@ public class PlayerController : MonoBehaviour
         }
         else if (spriteRenderer != null)
         {
-            if (movement.x < 0f)
+            if (pendingMovement.x < 0f)
             {
                 spriteRenderer.flipX = true;
             }
-            else if (movement.x > 0f)
+            else if (pendingMovement.x > 0f)
             {
                 spriteRenderer.flipX = false;
             }
         }
+    }
 
-        transform.Translate(
-            (Vector3)(movement * moveSpeed * Time.deltaTime),
-            Space.World);
+    private void FixedUpdate()
+    {
+        if (!IsAlive || rigidbody2D == null)
+        {
+            return;
+        }
+
+        if (pendingMovement.sqrMagnitude <= 0.0001f)
+        {
+            return;
+        }
+
+        Vector2 nextPosition = rigidbody2D.position + pendingMovement * (moveSpeed * Time.fixedDeltaTime);
+        rigidbody2D.MovePosition(nextPosition);
     }
 }

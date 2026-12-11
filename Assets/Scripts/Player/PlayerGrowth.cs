@@ -6,10 +6,13 @@ public class PlayerGrowth : MonoBehaviour
 {
     [SerializeField, Min(1)] private int growthPointsPerLevel = 3;
     [SerializeField, Min(1)] private int maximumSizeLevel = 5;
+    [SerializeField, Min(0f)] private float scalePerSizeLevel = 0.18f;
 
     private PlayerController player;
     private FishInteractionDetector interactionDetector;
     private int growthPoints;
+    private int initialSizeLevel;
+    private Vector3 initialScale = Vector3.one;
 
     public int GrowthPoints => growthPoints;
     public int GrowthPointsPerLevel => growthPointsPerLevel;
@@ -21,6 +24,9 @@ public class PlayerGrowth : MonoBehaviour
     {
         player = GetComponent<PlayerController>();
         interactionDetector = GetComponent<FishInteractionDetector>();
+        initialScale = transform.localScale;
+        initialSizeLevel = player != null ? player.SizeLevel : 1;
+        ApplyVisualScale();
     }
 
     private void OnEnable()
@@ -70,6 +76,7 @@ public class PlayerGrowth : MonoBehaviour
                 growthPoints = 0;
             }
 
+            ApplyVisualScale();
             SizeLevelChanged?.Invoke(player.SizeLevel);
         }
 
@@ -80,5 +87,17 @@ public class PlayerGrowth : MonoBehaviour
     private void HandleFishConsumed(Fish fish)
     {
         AddGrowth(Mathf.Max(1, fish.SizeLevel));
+    }
+
+    private void ApplyVisualScale()
+    {
+        if (player == null)
+        {
+            return;
+        }
+
+        int levelsGained = Mathf.Max(0, player.SizeLevel - initialSizeLevel);
+        float scaleMultiplier = 1f + levelsGained * scalePerSizeLevel;
+        transform.localScale = initialScale * scaleMultiplier;
     }
 }
