@@ -22,6 +22,7 @@ public class FishSpawner : MonoBehaviour
     private readonly List<Fish> spawnedFish = new List<Fish>();
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
     private ContactFilter2D contactFilter;
+    private Camera mainCamera;
     private PlayerController player;
 
     public int ActiveFishCount
@@ -35,6 +36,7 @@ public class FishSpawner : MonoBehaviour
 
     private void Start()
     {
+        mainCamera = Camera.main;
         if (!ValidateConfiguration())
         {
             enabled = false;
@@ -76,10 +78,22 @@ public class FishSpawner : MonoBehaviour
             return false;
         }
 
+        if (mainCamera == null || !mainCamera.orthographic)
+        {
+            Debug.LogError("FishSpawner requires an orthographic Main Camera.", this);
+            return false;
+        }
+
         if (spawnAreaMinimum.x >= spawnAreaMaximum.x
             || spawnAreaMinimum.y >= spawnAreaMaximum.y)
         {
             Debug.LogError("FishSpawner spawn area minimum must be below its maximum.", this);
+            return false;
+        }
+
+        if (!TryGetVisibleSpawnArea(out _, out _))
+        {
+            Debug.LogError("FishSpawner's configured area does not overlap the visible camera area.", this);
             return false;
         }
 
@@ -158,13 +172,19 @@ public class FishSpawner : MonoBehaviour
 
     private bool TryFindSpawnPosition(out Vector2 position)
     {
+        if (!TryGetVisibleSpawnArea(out Vector2 spawnMinimum, out Vector2 spawnMaximum))
+        {
+            position = Vector2.zero;
+            return false;
+        }
+
         Physics2D.SyncTransforms();
 
         for (int attempt = 0; attempt < placementAttempts; attempt++)
         {
             position = new Vector2(
-                Random.Range(spawnAreaMinimum.x, spawnAreaMaximum.x),
-                Random.Range(spawnAreaMinimum.y, spawnAreaMaximum.y));
+                Random.Range(spawnMinimum.x, spawnMaximum.x),
+                Random.Range(spawnMinimum.y, spawnMaximum.y));
 
             if (player != null
                 && player.IsAlive
@@ -187,6 +207,22 @@ public class FishSpawner : MonoBehaviour
 
         position = Vector2.zero;
         return false;
+    }
+
+    private bool TryGetVisibleSpawnArea(out Vector2 minimum, out Vector2 maximum)
+    {
+        minimum = spawnAreaMinimum;
+        maximum = spawnAreaMaximum;
+
+        if (!FishMovement.TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
+        {
+            return false;
+        }
+
+        Vector2 padding = Vector2.one * (minimumSeparationRadius + 0.1f);
+        minimum = Vector2.Max(minimum, (Vector2)visibleBounds.min + padding);
+        maximum = Vector2.Min(maximum, (Vector2)visibleBounds.max - padding);
+        return minimum.x < maximum.x && minimum.y < maximum.y;
     }
 
     private void TrackExistingFish()

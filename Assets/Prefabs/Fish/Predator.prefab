@@ -204,9 +204,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7f6824bc1ce4e38b0b65c51ac89d0a4, type: 3}
   m_Name: ""
   m_EditorClassIdentifier: Assembly-CSharp::PredatorAI
-  detectionRadius: 6
-  chaseSpeed: 3.5
-  targetCheckInterval: 0.25
+  detectionRadius: 3.5
+  chaseSpeed: 3
+  targetCheckInterval: 0.4
 --- !u!114 &6101000000000000008
 MonoBehaviour:
   m_ObjectHideFlags: 0

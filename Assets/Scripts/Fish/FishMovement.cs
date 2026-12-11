@@ -4,6 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(Fish))]
 public class FishMovement : MonoBehaviour
 {
+    private const float CameraEdgePadding = 0.25f;
+
     [SerializeField, Min(0.1f)] private float directionChangeInterval = 2.5f;
     [SerializeField, Min(0f)] private float fleeDetectionRadius = 3.5f;
     [SerializeField, Min(0f)] private float fleeSpeed = 2.5f;
@@ -14,7 +16,9 @@ public class FishMovement : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     private Rigidbody2D rigidbody2D;
+    private Collider2D fishCollider;
     private Fish fish;
+    private Camera mainCamera;
     private Vector2 moveDirection;
     private Vector2 fleeDirection;
     private Vector2 overrideDirection;
@@ -33,10 +37,12 @@ public class FishMovement : MonoBehaviour
     private void Awake()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
+        fishCollider = GetComponent<Collider2D>();
         fish = GetComponent<Fish>();
         contactFilter = new ContactFilter2D();
         contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
         contactFilter.useTriggers = true;
+        mainCamera = Camera.main;
 
         if (spriteRenderer == null)
         {
@@ -76,8 +82,30 @@ public class FishMovement : MonoBehaviour
         float speed = isFleeing
             ? fleeSpeed
             : hasMovementOverride ? overrideSpeed : fish.MoveSpeed;
+
+        if (TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
+        {
+            ConstrainToVisibleBounds(ref direction, speed, visibleBounds);
+        }
+
         rigidbody2D.linearVelocity = direction * speed;
         UpdateFacingDirection(direction);
+    }
+
+    public static bool TryGetVisibleBounds(Camera camera, out Bounds bounds)
+    {
+        bounds = default;
+        if (camera == null || !camera.orthographic)
+        {
+            return false;
+        }
+
+        Vector3 bottomLeft = camera.ViewportToWorldPoint(
+            new Vector3(0f, 0f, camera.nearClipPlane));
+        Vector3 topRight = camera.ViewportToWorldPoint(
+            new Vector3(1f, 1f, camera.nearClipPlane));
+        bounds = new Bounds((bottomLeft + topRight) * 0.5f, topRight - bottomLeft);
+        return true;
     }
 
     public void SetMovementOverride(Vector2 direction, float speed)
@@ -100,30 +128,12 @@ public class FishMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.contactCount == 0)
-        {
-            return;
-        }
+        ReflectFromContacts(collision, true);
+    }
 
-        Vector2 normal = collision.GetContact(0).normal;
-        if (isFleeing)
-        {
-            fleeDirection = Vector2.Reflect(fleeDirection, normal).normalized;
-        }
-        else if (hasMovementOverride)
-        {
-            overrideDirection = Vector2.Reflect(overrideDirection, normal).normalized;
-        }
-        else
-        {
-            moveDirection = Vector2.Reflect(moveDirection, normal).normalized;
-        }
-
-        nextDirectionChangeTime = Time.time + directionChangeInterval;
-        Vector2 direction = isFleeing
-            ? fleeDirection
-            : hasMovementOverride ? overrideDirection : moveDirection;
-        UpdateFacingDirection(direction);
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        ReflectFromContacts(collision, false);
     }
 
     private void RefreshThreatResponse()
@@ -212,6 +222,126 @@ public class FishMovement : MonoBehaviour
             nearestDistanceSquared = distanceSquared;
             nearestPosition = threatPosition;
         }
+    }
+
+    private void ConstrainToVisibleBounds(
+        ref Vector2 direction,
+        float speed,
+        Bounds visibleBounds)
+    {
+        Vector2 padding = fishCollider != null
+            ? fishCollider.bounds.extents
+            : Vector2.zero;
+        if (spriteRenderer != null)
+        {
+            padding = Vector2.Max(padding, spriteRenderer.bounds.extents);
+        }
+
+        padding += Vector2.one * CameraEdgePadding;
+        Vector2 minimum = (Vector2)visibleBounds.min + padding;
+        Vector2 maximum = (Vector2)visibleBounds.max - padding;
+        if (minimum.x >= maximum.x || minimum.y >= maximum.y)
+        {
+            return;
+        }
+
+        Vector2 position = rigidbody2D.position;
+        Vector2 clampedPosition = new Vector2(
+            Mathf.Clamp(position.x, minimum.x, maximum.x),
+            Mathf.Clamp(position.y, minimum.y, maximum.y));
+        if ((clampedPosition - position).sqrMagnitude > 0.000001f)
+        {
+            rigidbody2D.position = clampedPosition;
+            position = clampedPosition;
+        }
+
+        float turnDistance = speed * Time.fixedDeltaTime + 0.02f;
+        if ((position.x <= minimum.x + turnDistance && direction.x < 0f)
+            || (position.x >= maximum.x - turnDistance && direction.x > 0f))
+        {
+            direction.x = 0f;
+        }
+
+        if ((position.y <= minimum.y + turnDistance && direction.y < 0f)
+            || (position.y >= maximum.y - turnDistance && direction.y > 0f))
+        {
+            direction.y = 0f;
+        }
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = (Vector2)visibleBounds.center - position;
+        }
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = Vector2.right;
+        }
+
+        direction.Normalize();
+    }
+
+    private void ReflectFromContacts(Collision2D collision, bool onEnter)
+    {
+        if (collision.contactCount == 0)
+        {
+            return;
+        }
+
+        Vector2 direction = isFleeing
+            ? fleeDirection
+            : hasMovementOverride ? overrideDirection : moveDirection;
+        bool reflected = false;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            Vector2 normal = collision.GetContact(i).normal.normalized;
+            bool duplicateNormal = false;
+            for (int j = 0; j < i; j++)
+            {
+                if (Vector2.Dot(normal, collision.GetContact(j).normal.normalized) > 0.99f)
+                {
+                    duplicateNormal = true;
+                    break;
+                }
+            }
+
+            if (duplicateNormal)
+            {
+                continue;
+            }
+
+            if (onEnter || Vector2.Dot(direction, normal) < -0.001f)
+            {
+                direction = Vector2.Reflect(direction, normal).normalized;
+                reflected = true;
+            }
+        }
+
+        if (!reflected)
+        {
+            return;
+        }
+
+        if (isFleeing)
+        {
+            fleeDirection = direction;
+        }
+        else if (hasMovementOverride)
+        {
+            overrideDirection = direction;
+        }
+        else
+        {
+            moveDirection = direction;
+        }
+
+        if (onEnter)
+        {
+            nextDirectionChangeTime = Time.time + directionChangeInterval;
+        }
+
+        UpdateFacingDirection(direction);
     }
 
     private void ChooseRandomDirection()
