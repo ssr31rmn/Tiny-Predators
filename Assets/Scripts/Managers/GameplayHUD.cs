@@ -8,11 +8,16 @@ public class GameplayHUD : MonoBehaviour
     private PlayerGrowth playerGrowth;
     private PlayerController playerController;
     private Text scoreText;
+    private Text bestScoreText;
+    private Text multiplierText;
+    private Image frenzyTimerFill;
+    private RectTransform frenzyBarRoot;
     private Text growthText;
     private Image growthProgressFill;
     private GameManager gameManager;
     private Canvas hudCanvas;
     private Sprite progressFillSprite;
+    private Font defaultFont;
 
     private void Awake()
     {
@@ -48,7 +53,10 @@ public class GameplayHUD : MonoBehaviour
         if (scoreManager != null)
         {
             scoreManager.ScoreChanged += HandleScoreChanged;
+            scoreManager.MultiplierChanged += HandleMultiplierChanged;
+            scoreManager.ScoreAwarded += HandleScoreAwarded;
             HandleScoreChanged(scoreManager.CurrentScore);
+            HandleMultiplierChanged(scoreManager.CurrentMultiplier, scoreManager.FrenzyStreak);
         }
 
         if (playerGrowth != null)
@@ -76,11 +84,32 @@ public class GameplayHUD : MonoBehaviour
         if (scoreManager != null)
         {
             scoreManager.ScoreChanged -= HandleScoreChanged;
+            scoreManager.MultiplierChanged -= HandleMultiplierChanged;
+            scoreManager.ScoreAwarded -= HandleScoreAwarded;
         }
 
         if (playerGrowth != null)
         {
             playerGrowth.GrowthChanged -= HandleGrowthChanged;
+        }
+    }
+
+    private void Update()
+    {
+        if (scoreManager == null || frenzyBarRoot == null || frenzyTimerFill == null)
+        {
+            return;
+        }
+
+        bool showFrenzy = scoreManager.CurrentMultiplier > 1;
+        if (frenzyBarRoot.gameObject.activeSelf != showFrenzy)
+        {
+            frenzyBarRoot.gameObject.SetActive(showFrenzy);
+        }
+
+        if (showFrenzy)
+        {
+            frenzyTimerFill.fillAmount = scoreManager.FrenzyTimeRemainingNormalized;
         }
     }
 
@@ -116,7 +145,7 @@ public class GameplayHUD : MonoBehaviour
             canvasObject.transform,
             new Color(0.02f, 0.09f, 0.14f, 0.9f),
             new Vector2(32f, -32f),
-            new Vector2(420f, 164f));
+            new Vector2(440f, 196f));
 
         CreateText(
             "Title",
@@ -125,18 +154,54 @@ public class GameplayHUD : MonoBehaviour
             18,
             FontStyle.Bold,
             new Color(0.38f, 0.9f, 0.91f),
-            new Vector2(24f, -16f),
-            new Vector2(360f, 28f));
+            new Vector2(24f, -14f),
+            new Vector2(220f, 28f));
+
+        bestScoreText = CreateText(
+            "Best Score Text",
+            panel,
+            string.Empty,
+            16,
+            FontStyle.Bold,
+            new Color(0.75f, 0.85f, 0.9f, 0.85f),
+            new Vector2(240f, -16f),
+            new Vector2(180f, 26f));
+        bestScoreText.alignment = TextAnchor.UpperRight;
 
         scoreText = CreateText(
             "Score Text",
             panel,
             string.Empty,
-            26,
+            28,
             FontStyle.Bold,
             Color.white,
-            new Vector2(24f, -50f),
-            new Vector2(360f, 34f));
+            new Vector2(24f, -46f),
+            new Vector2(260f, 36f));
+
+        multiplierText = CreateText(
+            "Multiplier Text",
+            panel,
+            string.Empty,
+            26,
+            FontStyle.Bold,
+            new Color(1f, 0.82f, 0.25f),
+            new Vector2(280f, -46f),
+            new Vector2(140f, 36f));
+        multiplierText.alignment = TextAnchor.UpperRight;
+
+        frenzyBarRoot = CreateImage(
+            "Frenzy Bar",
+            panel,
+            new Color(0.15f, 0.12f, 0.08f, 0.95f),
+            new Vector2(24f, -86f),
+            new Vector2(392f, 8f));
+
+        frenzyTimerFill = CreateImage(
+            "Frenzy Fill",
+            frenzyBarRoot,
+            new Color(1f, 0.72f, 0.18f, 1f),
+            Vector2.zero,
+            new Vector2(392f, 8f)).GetComponent<Image>();
 
         growthText = CreateText(
             "Growth Text",
@@ -145,22 +210,22 @@ public class GameplayHUD : MonoBehaviour
             20,
             FontStyle.Normal,
             new Color(0.86f, 0.93f, 0.96f),
-            new Vector2(24f, -92f),
-            new Vector2(360f, 30f));
+            new Vector2(24f, -108f),
+            new Vector2(392f, 30f));
 
         RectTransform progressBar = CreateImage(
             "Growth Bar",
             panel,
             new Color(0.1f, 0.2f, 0.25f, 1f),
-            new Vector2(24f, -132f),
-            new Vector2(360f, 12f));
+            new Vector2(24f, -148f),
+            new Vector2(392f, 12f));
 
         growthProgressFill = CreateImage(
             "Fill",
             progressBar,
             new Color(0.23f, 0.83f, 0.84f, 1f),
             Vector2.zero,
-            new Vector2(360f, 12f)).GetComponent<Image>();
+            new Vector2(392f, 12f)).GetComponent<Image>();
         progressFillSprite = Sprite.Create(
             Texture2D.whiteTexture,
             new Rect(0f, 0f, 1f, 1f),
@@ -169,11 +234,122 @@ public class GameplayHUD : MonoBehaviour
         growthProgressFill.type = Image.Type.Filled;
         growthProgressFill.fillMethod = Image.FillMethod.Horizontal;
         growthProgressFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+
+        frenzyTimerFill.sprite = progressFillSprite;
+        frenzyTimerFill.type = Image.Type.Filled;
+        frenzyTimerFill.fillMethod = Image.FillMethod.Horizontal;
+        frenzyTimerFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        frenzyBarRoot.gameObject.SetActive(false);
     }
 
     private void HandleScoreChanged(int score)
     {
         scoreText.text = $"SCORE  {score}";
+        if (bestScoreText != null && scoreManager != null)
+        {
+            bestScoreText.text = $"BEST  {scoreManager.HighScore}";
+        }
+    }
+
+    private void HandleMultiplierChanged(int multiplier, int streak)
+    {
+        if (multiplierText == null)
+        {
+            return;
+        }
+
+        if (multiplier <= 1)
+        {
+            multiplierText.text = string.Empty;
+            return;
+        }
+
+        multiplierText.text = multiplier >= 5 ? $"{multiplier}X FRENZY!" : $"{multiplier}X";
+        multiplierText.color = GetMultiplierColor(multiplier);
+        if (frenzyTimerFill != null)
+        {
+            frenzyTimerFill.color = GetMultiplierColor(multiplier);
+        }
+    }
+
+    private void HandleScoreAwarded(int awardedScore, int multiplier, Vector3 worldPosition)
+    {
+        if (hudCanvas == null || Camera.main == null)
+        {
+            return;
+        }
+
+        Vector3 screenPoint = Camera.main.WorldToScreenPoint(worldPosition);
+        if (screenPoint.z < 0f)
+        {
+            return;
+        }
+
+        GameObject popupObject = new GameObject("Score Popup", typeof(RectTransform), typeof(Text));
+        popupObject.transform.SetParent(hudCanvas.transform, false);
+
+        RectTransform rect = popupObject.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.zero;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(220f, 50f);
+
+        RectTransform canvasRect = hudCanvas.GetComponent<RectTransform>();
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect,
+            screenPoint,
+            null,
+            out Vector2 localPoint))
+        {
+            rect.anchoredPosition = localPoint + canvasRect.sizeDelta * 0.5f;
+        }
+
+        Text popupText = popupObject.GetComponent<Text>();
+        if (defaultFont == null)
+        {
+            defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
+
+        popupText.font = defaultFont;
+        popupText.fontSize = multiplier > 1 ? 30 : 24;
+        popupText.fontStyle = FontStyle.Bold;
+        popupText.alignment = TextAnchor.MiddleCenter;
+        popupText.color = GetMultiplierColor(multiplier);
+        popupText.raycastTarget = false;
+        popupText.text = multiplier > 1 ? $"+{awardedScore} ({multiplier}X)" : $"+{awardedScore}";
+
+        StartCoroutine(AnimateScorePopup(rect, popupText));
+    }
+
+    private System.Collections.IEnumerator AnimateScorePopup(RectTransform rect, Text text)
+    {
+        const float duration = 0.8f;
+        float elapsed = 0f;
+        Vector2 startPos = rect.anchoredPosition;
+        Color startColor = text.color;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            rect.anchoredPosition = startPos + new Vector2(0f, 60f * t);
+            text.color = new Color(startColor.r, startColor.g, startColor.b, 1f - t);
+            yield return null;
+        }
+
+        Destroy(rect.gameObject);
+    }
+
+    private static Color GetMultiplierColor(int multiplier)
+    {
+        return multiplier switch
+        {
+            2 => new Color(1f, 0.9f, 0.35f),
+            3 => new Color(1f, 0.62f, 0.18f),
+            4 => new Color(1f, 0.35f, 0.25f),
+            >= 5 => new Color(1f, 0.25f, 0.75f),
+            _ => Color.white
+        };
     }
 
     private void HandleGrowthChanged()
