@@ -24,7 +24,8 @@ Mode permainan:
 - Unity **6000.6.0f1**, template Universal 2D, C#.
 - VS Code untuk mengedit kode; Git/GitHub untuk kolaborasi.
 - Package penting: Input System **1.20.0**, UGUI **2.6.0**.
-- Scene kerja: `Assets/Scenes/SampleScene.unity`.
+- Scene awal: `Assets/Scenes/MainMenu.unity`; Objective Mode memuat
+  `Level-1`, sedangkan Endless Mode memuat `Level-2`.
 - Dokumen acuan utama: `PRD.md`, `TASKS.md`, `WORKFLOW.md`, dan
   `AI-CONTEXT.md`. `TASKS.md` memuat tujuan, dependensi, panduan, dan
   acceptance criteria tiap task; gunakan sebagai sumber kriteria utama.

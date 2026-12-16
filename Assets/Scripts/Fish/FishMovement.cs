@@ -4,32 +4,36 @@ using UnityEngine;
 [RequireComponent(typeof(Fish))]
 public class FishMovement : MonoBehaviour
 {
-    private const float CameraEdgePadding = 0.25f;
-
+    [Header("Basic Movement")]
     [SerializeField, Min(0.1f)] private float directionChangeInterval = 2.5f;
+    [SerializeField, Min(0.1f)] private float offScreenDistance = 1.5f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Header("Small Fish Flee & Separation")]
     [SerializeField, Min(0f)] private float fleeDetectionRadius = 3.5f;
     [SerializeField, Min(0f)] private float fleeSpeed = 2.5f;
     [SerializeField, Min(0.05f)] private float threatCheckInterval = 0.25f;
     [SerializeField] private bool enableSeparation;
     [SerializeField, Min(0.1f)] private float separationRadius = 1.2f;
     [SerializeField, Range(0f, 1.5f)] private float separationStrength = 0.6f;
-    [SerializeField] private SpriteRenderer spriteRenderer;
 
     private Rigidbody2D rigidbody2D;
     private Collider2D fishCollider;
     private Fish fish;
     private Camera mainCamera;
+
     private Vector2 moveDirection;
     private Vector2 fleeDirection;
     private Vector2 overrideDirection;
+    private Vector2 separationOffset;
     private float overrideSpeed;
     private float nextDirectionChangeTime;
     private float nextThreatCheckTime;
     private bool isFleeing;
     private bool hasMovementOverride;
+
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
     private ContactFilter2D contactFilter;
-    private Vector2 separationOffset;
 
     public bool IsFleeing => isFleeing;
     public bool HasMovementOverride => hasMovementOverride;
@@ -39,14 +43,17 @@ public class FishMovement : MonoBehaviour
         rigidbody2D = GetComponent<Rigidbody2D>();
         fishCollider = GetComponent<Collider2D>();
         fish = GetComponent<Fish>();
+
         contactFilter = new ContactFilter2D();
         contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
         contactFilter.useTriggers = true;
+
         mainCamera = Camera.main;
 
+        // Cari SpriteRenderer di objek ini atau di child object
         if (spriteRenderer == null)
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
         ChooseRandomDirection();
@@ -54,12 +61,19 @@ public class FishMovement : MonoBehaviour
 
     private void OnEnable()
     {
+        SetFishVisible(true);
         nextDirectionChangeTime = Time.time + directionChangeInterval;
         nextThreatCheckTime = Time.time;
+        IgnoreArenaBoundaryCollisions();
     }
 
     private void FixedUpdate()
     {
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main;
+        }
+
         if (fish.Category == FishCategory.SmallFish && Time.time >= nextThreatCheckTime)
         {
             RefreshThreatResponse();
@@ -72,20 +86,12 @@ public class FishMovement : MonoBehaviour
             nextDirectionChangeTime = Time.time + directionChangeInterval;
         }
 
-        Vector2 direction = isFleeing
-            ? fleeDirection
-            : hasMovementOverride ? overrideDirection : moveDirection;
-        if (!isFleeing && !hasMovementOverride && enableSeparation && separationOffset.sqrMagnitude > 0.0001f)
-        {
-            direction = (direction + separationOffset * separationStrength).normalized;
-        }
-        float speed = isFleeing
-            ? fleeSpeed
-            : hasMovementOverride ? overrideSpeed : fish.MoveSpeed;
+        Vector2 direction = GetCurrentDirection();
+        float speed = GetCurrentSpeed();
 
         if (TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
         {
-            ConstrainToVisibleBounds(ref direction, speed, visibleBounds);
+            HandleScreenBounds(ref direction, visibleBounds);
         }
 
         rigidbody2D.linearVelocity = direction * speed;
@@ -100,10 +106,8 @@ public class FishMovement : MonoBehaviour
             return false;
         }
 
-        Vector3 bottomLeft = camera.ViewportToWorldPoint(
-            new Vector3(0f, 0f, camera.nearClipPlane));
-        Vector3 topRight = camera.ViewportToWorldPoint(
-            new Vector3(1f, 1f, camera.nearClipPlane));
+        Vector3 bottomLeft = camera.ViewportToWorldPoint(new Vector3(0f, 0f, camera.nearClipPlane));
+        Vector3 topRight = camera.ViewportToWorldPoint(new Vector3(1f, 1f, camera.nearClipPlane));
         bounds = new Bounds((bottomLeft + topRight) * 0.5f, topRight - bottomLeft);
         return true;
     }
@@ -124,6 +128,160 @@ public class FishMovement : MonoBehaviour
     public void ClearMovementOverride()
     {
         hasMovementOverride = false;
+    }
+
+    private Vector2 GetCurrentDirection()
+    {
+        if (isFleeing)
+        {
+            return fleeDirection;
+        }
+
+        if (hasMovementOverride)
+        {
+            return overrideDirection;
+        }
+
+        if (enableSeparation && separationOffset.sqrMagnitude > 0.0001f)
+        {
+            return (moveDirection + separationOffset * separationStrength).normalized;
+        }
+
+        return moveDirection;
+    }
+
+    private float GetCurrentSpeed()
+    {
+        if (isFleeing)
+        {
+            return fleeSpeed;
+        }
+
+        if (hasMovementOverride)
+        {
+            return overrideSpeed;
+        }
+
+        return fish.MoveSpeed;
+    }
+
+    private void HandleScreenBounds(ref Vector2 direction, Bounds visibleBounds)
+    {
+        Vector2 pos = rigidbody2D.position;
+
+        // 1. Cek apakah ikan sudah melewati garis tepi layar kamera
+        bool isOutsideScreen = IsOutsideCamera(pos, visibleBounds);
+
+        // 2. Hilangkan gambar ikan saat di luar batas, tampilkan lagi saat masuk
+        SetFishVisible(!isOutsideScreen);
+
+        // 3. Batas putar balik lebih jauh di luar layar agar ikan sempat hilang dulu
+        float turnLeft = visibleBounds.min.x - offScreenDistance;
+        float turnRight = visibleBounds.max.x + offScreenDistance;
+        float turnBottom = visibleBounds.min.y - offScreenDistance;
+        float turnTop = visibleBounds.max.y + offScreenDistance;
+
+        bool turnedAround = false;
+
+        if (pos.x <= turnLeft)
+        {
+            pos.x = turnLeft;
+            if (direction.x <= 0f)
+            {
+                direction.x = Mathf.Max(0.5f, Mathf.Abs(direction.x));
+                turnedAround = true;
+            }
+        }
+        else if (pos.x >= turnRight)
+        {
+            pos.x = turnRight;
+            if (direction.x >= 0f)
+            {
+                direction.x = -Mathf.Max(0.5f, Mathf.Abs(direction.x));
+                turnedAround = true;
+            }
+        }
+
+        if (pos.y <= turnBottom)
+        {
+            pos.y = turnBottom;
+            if (direction.y <= 0f)
+            {
+                direction.y = Mathf.Max(0.5f, Mathf.Abs(direction.y));
+                turnedAround = true;
+            }
+        }
+        else if (pos.y >= turnTop)
+        {
+            pos.y = turnTop;
+            if (direction.y >= 0f)
+            {
+                direction.y = -Mathf.Max(0.5f, Mathf.Abs(direction.y));
+                turnedAround = true;
+            }
+        }
+
+        if (turnedAround)
+        {
+            rigidbody2D.position = pos;
+            direction.Normalize();
+            ApplyTurnedDirection(direction);
+            nextDirectionChangeTime = Time.time + directionChangeInterval;
+        }
+    }
+
+    // Fungsi dasar untuk mengecek apakah posisi ikan berada di luar kotak layar kamera
+    private bool IsOutsideCamera(Vector2 position, Bounds visibleBounds)
+    {
+        return position.x < visibleBounds.min.x ||
+               position.x > visibleBounds.max.x ||
+               position.y < visibleBounds.min.y ||
+               position.y > visibleBounds.max.y;
+    }
+
+    // Fungsi dasar untuk menyembunyikan atau memunculkan visual ikan
+    private void SetFishVisible(bool isVisible)
+    {
+        if (spriteRenderer != null && spriteRenderer.enabled != isVisible)
+        {
+            spriteRenderer.enabled = isVisible;
+        }
+    }
+
+    private void ApplyTurnedDirection(Vector2 direction)
+    {
+        if (isFleeing)
+        {
+            fleeDirection = direction;
+        }
+        else if (hasMovementOverride)
+        {
+            overrideDirection = direction;
+        }
+        else
+        {
+            moveDirection = direction;
+        }
+    }
+
+    private void IgnoreArenaBoundaryCollisions()
+    {
+        if (fishCollider == null)
+        {
+            return;
+        }
+
+        GameObject arenaBounds = GameObject.Find("ArenaBounds");
+        if (arenaBounds == null)
+        {
+            return;
+        }
+
+        Collider2D[] boundaryColliders = arenaBounds.GetComponentsInChildren<Collider2D>();
+        for (int i = 0; i < boundaryColliders.Length; i++)
+        {
+            Physics2D.IgnoreCollision(fishCollider, boundaryColliders[i], true);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -224,63 +382,6 @@ public class FishMovement : MonoBehaviour
         }
     }
 
-    private void ConstrainToVisibleBounds(
-        ref Vector2 direction,
-        float speed,
-        Bounds visibleBounds)
-    {
-        Vector2 padding = fishCollider != null
-            ? fishCollider.bounds.extents
-            : Vector2.zero;
-        if (spriteRenderer != null)
-        {
-            padding = Vector2.Max(padding, spriteRenderer.bounds.extents);
-        }
-
-        padding += Vector2.one * CameraEdgePadding;
-        Vector2 minimum = (Vector2)visibleBounds.min + padding;
-        Vector2 maximum = (Vector2)visibleBounds.max - padding;
-        if (minimum.x >= maximum.x || minimum.y >= maximum.y)
-        {
-            return;
-        }
-
-        Vector2 position = rigidbody2D.position;
-        Vector2 clampedPosition = new Vector2(
-            Mathf.Clamp(position.x, minimum.x, maximum.x),
-            Mathf.Clamp(position.y, minimum.y, maximum.y));
-        if ((clampedPosition - position).sqrMagnitude > 0.000001f)
-        {
-            rigidbody2D.position = clampedPosition;
-            position = clampedPosition;
-        }
-
-        float turnDistance = speed * Time.fixedDeltaTime + 0.02f;
-        if ((position.x <= minimum.x + turnDistance && direction.x < 0f)
-            || (position.x >= maximum.x - turnDistance && direction.x > 0f))
-        {
-            direction.x = 0f;
-        }
-
-        if ((position.y <= minimum.y + turnDistance && direction.y < 0f)
-            || (position.y >= maximum.y - turnDistance && direction.y > 0f))
-        {
-            direction.y = 0f;
-        }
-
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            direction = (Vector2)visibleBounds.center - position;
-        }
-
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            direction = Vector2.right;
-        }
-
-        direction.Normalize();
-    }
-
     private void ReflectFromContacts(Collision2D collision, bool onEnter)
     {
         if (collision.contactCount == 0)
@@ -288,29 +389,12 @@ public class FishMovement : MonoBehaviour
             return;
         }
 
-        Vector2 direction = isFleeing
-            ? fleeDirection
-            : hasMovementOverride ? overrideDirection : moveDirection;
+        Vector2 direction = GetCurrentDirection();
         bool reflected = false;
 
         for (int i = 0; i < collision.contactCount; i++)
         {
             Vector2 normal = collision.GetContact(i).normal.normalized;
-            bool duplicateNormal = false;
-            for (int j = 0; j < i; j++)
-            {
-                if (Vector2.Dot(normal, collision.GetContact(j).normal.normalized) > 0.99f)
-                {
-                    duplicateNormal = true;
-                    break;
-                }
-            }
-
-            if (duplicateNormal)
-            {
-                continue;
-            }
-
             if (onEnter || Vector2.Dot(direction, normal) < -0.001f)
             {
                 direction = Vector2.Reflect(direction, normal).normalized;
@@ -323,19 +407,7 @@ public class FishMovement : MonoBehaviour
             return;
         }
 
-        if (isFleeing)
-        {
-            fleeDirection = direction;
-        }
-        else if (hasMovementOverride)
-        {
-            overrideDirection = direction;
-        }
-        else
-        {
-            moveDirection = direction;
-        }
-
+        ApplyTurnedDirection(direction);
         if (onEnter)
         {
             nextDirectionChangeTime = Time.time + directionChangeInterval;
@@ -346,8 +418,22 @@ public class FishMovement : MonoBehaviour
 
     private void ChooseRandomDirection()
     {
-        moveDirection = Random.insideUnitCircle.normalized;
+        if (TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
+        {
+            Vector2 pos = rigidbody2D.position;
 
+            if (IsOutsideCamera(pos, visibleBounds))
+            {
+                Vector2 toCenter = ((Vector2)visibleBounds.center - pos).normalized;
+                if (toCenter.sqrMagnitude >= 0.01f)
+                {
+                    moveDirection = toCenter;
+                    return;
+                }
+            }
+        }
+
+        moveDirection = Random.insideUnitCircle.normalized;
         if (moveDirection.sqrMagnitude < 0.01f)
         {
             moveDirection = Vector2.right;

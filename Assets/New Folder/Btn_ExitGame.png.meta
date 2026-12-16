@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: 9943d5ce3d70f914fa4fe9fd1774b44e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5651422867004645212
+    second: Btn_ExitGame_0
+  - first:
+      213: 1118423653599543828
+    second: Btn_ExitGame_1
+  - first:
+      213: 8223815484074926445
+    second: Btn_ExitGame_2
+  - first:
+      213: -8887246075836652328
+    second: Btn_ExitGame_3
+  - first:
+      213: -3318944533766060604
+    second: Btn_ExitGame_4
+  - first:
+      213: -6757221586452685095
+    second: Btn_ExitGame_5
+  - first:
+      213: 3610236458919639866
+    second: Btn_ExitGame_6
+  - first:
+      213: 1846372260308436094
+    second: Btn_ExitGame_7
+  - first:
+      213: -543971905537605864
+    second: Btn_ExitGame_8
+  - first:
+      213: 397563135792800732
+    second: Btn_ExitGame_9
+  - first:
+      213: 4588222482573546590
+    second: Btn_ExitGame_10
+  - first:
+      213: -777671262277799764
+    second: Btn_ExitGame_11
+  - first:
+      213: 5013093281427487987
+    second: Btn_ExitGame_12
+  - first:
+      213: -2591977280223259078
+    second: Btn_ExitGame_13
+  - first:
+      213: 8839416976213965028
+    second: Btn_ExitGame_14
+  - first:
+      213: -7364208107679360650
+    second: Btn_ExitGame_15
+  - first:
+      213: 1872539843408898326
+    second: Btn_ExitGame_16
+  - first:
+      213: -6002301622049858767
+    second: Btn_ExitGame_17
+  - first:
+      213: 616260459911024869
+    second: Btn_ExitGame_18
+  - first:
+      213: -3952451887116850359
+    second: Btn_ExitGame_19
+  - first:
+      213: -3578744269724584134
+    second: Btn_ExitGame_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Btn_ExitGame_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 1342
+        height: 756
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fd45fa723ed6e40800000000000000
+      internalID: 5651422867004645212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_1
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 735
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41202352360758f00800000000000000
+      internalID: 1118423653599543828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_2
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 448
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61a4a27c9cd02270800000000000000
+      internalID: 8223815484074926445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_3
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 223
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4a54ad7c82aa480800000000000000
+      internalID: -8887246075836652328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_4
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 230
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c546a3f78db0f1d0800000000000000
+      internalID: -3318944533766060604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_5
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 225
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ded2e6b4c68932a0800000000000000
+      internalID: -6757221586452685095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_6
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 223
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bb1197ee22a1230800000000000000
+      internalID: 3610236458919639866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_7
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 224
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74c1dac9c1af9910800000000000000
+      internalID: 1846372260308436094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_8
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 224
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f73aa1f6c6378f0800000000000000
+      internalID: -543971905537605864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_9
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 226
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd368bcc09d648500800000000000000
+      internalID: 397563135792800732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_10
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 224
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54d148d904acaf30800000000000000
+      internalID: 4588222482573546590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_11
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 223
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0f6e37b182535f0800000000000000
+      internalID: -777671262277799764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_12
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 233
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcf16967c5129540800000000000000
+      internalID: 5013093281427487987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_13
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 228
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36d8628562770cd0800000000000000
+      internalID: -2591977280223259078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_14
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 224
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e87ac818eaebaa70800000000000000
+      internalID: 8839416976213965028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_15
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 224
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67958b94eb31dc990800000000000000
+      internalID: -7364208107679360650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_16
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 224
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619272201199cf910800000000000000
+      internalID: 1872539843408898326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_17
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 224
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b97fee97a83bca0800000000000000
+      internalID: -6002301622049858767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_18
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 223
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e09d1a8f956d8800800000000000000
+      internalID: 616260459911024869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_19
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 223
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94be39c13f11629c0800000000000000
+      internalID: -3952451887116850359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Btn_ExitGame_20
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 223
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37f9153c0fb55ec0800000000000000
+      internalID: -3578744269724584134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Btn_ExitGame_0: 5651422867004645212
+      Btn_ExitGame_1: 1118423653599543828
+      Btn_ExitGame_10: 4588222482573546590
+      Btn_ExitGame_11: -777671262277799764
+      Btn_ExitGame_12: 5013093281427487987
+      Btn_ExitGame_13: -2591977280223259078
+      Btn_ExitGame_14: 8839416976213965028
+      Btn_ExitGame_15: -7364208107679360650
+      Btn_ExitGame_16: 1872539843408898326
+      Btn_ExitGame_17: -6002301622049858767
+      Btn_ExitGame_18: 616260459911024869
+      Btn_ExitGame_19: -3952451887116850359
+      Btn_ExitGame_2: 8223815484074926445
+      Btn_ExitGame_20: -3578744269724584134
+      Btn_ExitGame_3: -8887246075836652328
+      Btn_ExitGame_4: -3318944533766060604
+      Btn_ExitGame_5: -6757221586452685095
+      Btn_ExitGame_6: 3610236458919639866
+      Btn_ExitGame_7: 1846372260308436094
+      Btn_ExitGame_8: -543971905537605864
+      Btn_ExitGame_9: 397563135792800732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

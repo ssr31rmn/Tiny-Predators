@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 7746e2a3b4b628146ab38b1318392baa
+labels:
+- Prop
+- Terrain
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - bgmSource: {instanceID: 0}
+  - sfxSource: {instanceID: 0}
+  - backgroundMusic: {fileID: 8300000, guid: c0c1e5130f9159a4b9695009c4f87726, type: 3}
+  - biteSound: {fileID: 8300000, guid: 4ac8446381f5c8b4b9842acc3e991f68, type: 3}
+  - levelUpSound: {fileID: 8300000, guid: c267d9a88eb4270439f22666d7f5a21e, type: 3}
+  - gameOverSound: {fileID: 8300000, guid: 341c7fc9448cc004f8e7a0c84c3ef19a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

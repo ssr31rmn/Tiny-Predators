@@ -21,6 +21,7 @@ public enum GameMode
 public class GameManager : MonoBehaviour
 {
     private static GameMode? pendingRestartMode;
+    private static GameMode? pendingSessionMode;
 
     [SerializeField] private GameState initialState = GameState.Playing;
     [SerializeField] private PlayerHealth playerHealth;
@@ -89,6 +90,22 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        if (pendingSessionMode.HasValue)
+        {
+            GameMode sessionMode = pendingSessionMode.Value;
+            pendingSessionMode = null;
+            bool started = sessionMode == GameMode.Objective
+                ? GetComponent<ObjectiveModeController>().StartObjectiveSession()
+                : GetComponent<EndlessModeController>().StartEndlessSession();
+
+            if (!started)
+            {
+                Debug.LogError($"Could not start the {sessionMode} session.", this);
+            }
+
+            return;
+        }
+
         if (!pendingRestartMode.HasValue)
         {
             return;
@@ -104,6 +121,12 @@ public class GameManager : MonoBehaviour
         {
             Debug.LogError($"Could not restart the {restartMode} session.", this);
         }
+    }
+
+    public static void QueueSessionStart(GameMode mode)
+    {
+        pendingRestartMode = null;
+        pendingSessionMode = mode;
     }
 
     public bool StartSession()
@@ -170,7 +193,9 @@ public class GameManager : MonoBehaviour
         }
 
         pendingRestartMode = null;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        pendingSessionMode = null;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
         return true;
     }
 
