@@ -65,17 +65,20 @@ public class PlayerGrowth : MonoBehaviour
         growthPoints += contribution;
         bool leveledUp = false;
 
-        if (growthPoints >= growthPointsPerLevel)
+        while (growthPoints >= growthPointsPerLevel && player.SizeLevel < maximumSizeLevel)
         {
             growthPoints -= growthPointsPerLevel;
             player.IncreaseSizeLevel();
             leveledUp = true;
+        }
 
-            if (player.SizeLevel > maximumSizeLevel)
-            {
-                growthPoints = 0;
-            }
+        if (player.SizeLevel >= maximumSizeLevel)
+        {
+            growthPoints = 0;
+        }
 
+        if (leveledUp)
+        {
             ApplyVisualScale();
             SizeLevelChanged?.Invoke(player.SizeLevel);
         }

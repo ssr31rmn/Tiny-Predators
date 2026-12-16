@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,10 +9,14 @@ public class GameplayHUD : MonoBehaviour
     private PlayerGrowth playerGrowth;
     private PlayerController playerController;
     private ObjectiveModeController objectiveModeController;
+    private EndlessModeController endlessModeController;
     private Text scoreText;
     private Text growthText;
     private Text stageText;
     private Text stageObjectiveText;
+    private Text modeText;
+    private Text modeDetailsText;
+    private Text pauseHintText;
     private Image growthProgressFill;
     private RectTransform stageTransitionPanel;
     private Image stageTransitionPanelImage;
@@ -20,12 +25,14 @@ public class GameplayHUD : MonoBehaviour
     private Text stageTransitionObjective;
     private GameManager gameManager;
     private Canvas hudCanvas;
+    private GameObject pauseOverlay;
     private Sprite progressFillSprite;
 
     private void Awake()
     {
         gameManager = GetComponent<GameManager>();
         objectiveModeController = GetComponent<ObjectiveModeController>();
+        endlessModeController = GetComponent<EndlessModeController>();
         scoreManager = FindAnyObjectByType<ScoreManager>();
         playerGrowth = FindAnyObjectByType<PlayerGrowth>();
 
@@ -259,11 +266,15 @@ public class GameplayHUD : MonoBehaviour
         stageText.gameObject.SetActive(false);
         stageObjectiveText.gameObject.SetActive(false);
         stageTransitionPanel.gameObject.SetActive(false);
+
+        CreateSessionInfo(canvasObject.transform);
+        CreatePauseOverlay(canvasObject.transform);
     }
 
     private void HandleScoreChanged(int _)
     {
         UpdateObjectiveDisplay();
+        UpdateSessionInfo(gameManager.CurrentState);
     }
 
     private void HandleStageChanged(int stageNumber, string stageName)
@@ -271,6 +282,7 @@ public class GameplayHUD : MonoBehaviour
         UpdateObjectiveDisplay();
         if (objectiveModeController == null || !objectiveModeController.IsTransitioning)
         {
+            UpdatePauseOverlay();
             return;
         }
 
@@ -280,11 +292,13 @@ public class GameplayHUD : MonoBehaviour
         stageTransitionTitle.color = objectiveModeController.CurrentStageAccentColor;
         stageTransitionPanelImage.color = new Color(0.02f, 0.09f, 0.14f, 0.96f);
         stageTransitionPanel.gameObject.SetActive(true);
+        UpdatePauseOverlay();
     }
 
     private void HandleStageProgressChanged()
     {
         UpdateObjectiveDisplay();
+        UpdateSessionInfo(gameManager.CurrentState);
     }
 
     private void UpdateObjectiveDisplay()
@@ -329,6 +343,7 @@ public class GameplayHUD : MonoBehaviour
         growthProgressFill.fillAmount = reachedMaximum
             ? 1f
             : Mathf.Clamp01((float)playerGrowth.GrowthPoints / pointsPerLevel);
+        UpdateSessionInfo(gameManager.CurrentState);
     }
 
     private void HandleGameStateChanged(GameState state)
@@ -344,6 +359,147 @@ public class GameplayHUD : MonoBehaviour
         }
 
         UpdateObjectiveDisplay();
+        UpdateSessionInfo(state);
+        UpdatePauseOverlay();
+    }
+
+    private void UpdateSessionInfo(GameState state)
+    {
+        if (modeText == null || modeDetailsText == null || pauseHintText == null)
+        {
+            return;
+        }
+
+        if (objectiveModeController != null && objectiveModeController.IsObjectiveSession)
+        {
+            modeText.text = "OBJECTIVE MODE";
+            modeDetailsText.text =
+                $"TOTAL TARGET  {objectiveModeController.TotalScoreTarget}  |  LEVEL {playerController.SizeLevel}/{playerGrowth.MaximumSizeLevel}";
+        }
+        else if (endlessModeController != null && endlessModeController.IsEndlessSession)
+        {
+            modeText.text = "ENDLESS MODE";
+            modeDetailsText.text = "SURVIVE AND GROW";
+        }
+
+        pauseHintText.text = state == GameState.Paused ? "ESC  RESUME" : "ESC  PAUSE";
+    }
+
+    private void UpdatePauseOverlay()
+    {
+        if (pauseOverlay == null || gameManager == null)
+        {
+            return;
+        }
+
+        bool showingStageTransition =
+            objectiveModeController != null && objectiveModeController.IsTransitioning;
+        pauseOverlay.SetActive(gameManager.CurrentState == GameState.Paused && !showingStageTransition);
+    }
+
+    private void CreateSessionInfo(Transform parent)
+    {
+        RectTransform panel = CreateImage(
+            "Session Info Panel",
+            parent,
+            new Color(0.02f, 0.09f, 0.14f, 0.9f),
+            new Vector2(-32f, -32f),
+            new Vector2(360f, 92f));
+        SetTopRightAnchor(panel);
+
+        modeText = CreateText(
+            "Mode Text",
+            panel,
+            string.Empty,
+            19,
+            FontStyle.Bold,
+            new Color(0.38f, 0.9f, 0.91f),
+            new Vector2(20f, -12f),
+            new Vector2(320f, 30f));
+
+        modeDetailsText = CreateText(
+            "Mode Details",
+            panel,
+            string.Empty,
+            15,
+            FontStyle.Normal,
+            new Color(0.86f, 0.93f, 0.96f),
+            new Vector2(20f, -42f),
+            new Vector2(320f, 22f));
+
+        pauseHintText = CreateText(
+            "Pause Hint",
+            panel,
+            "ESC  PAUSE",
+            14,
+            FontStyle.Bold,
+            new Color(0.68f, 0.8f, 0.84f),
+            new Vector2(20f, -66f),
+            new Vector2(320f, 20f));
+    }
+
+    private void CreatePauseOverlay(Transform parent)
+    {
+        RectTransform overlay = CreateImage(
+            "Pause Overlay",
+            parent,
+            new Color(0.01f, 0.04f, 0.07f, 0.72f),
+            Vector2.zero,
+            Vector2.zero);
+        overlay.anchorMin = Vector2.zero;
+        overlay.anchorMax = Vector2.one;
+        overlay.pivot = new Vector2(0.5f, 0.5f);
+        overlay.offsetMin = Vector2.zero;
+        overlay.offsetMax = Vector2.zero;
+        overlay.GetComponent<Image>().raycastTarget = true;
+        pauseOverlay = overlay.gameObject;
+
+        RectTransform panel = CreateImage(
+            "Pause Panel",
+            pauseOverlay.transform,
+            new Color(0.02f, 0.09f, 0.14f, 0.96f),
+            Vector2.zero,
+            new Vector2(600f, 430f));
+        SetCenteredAnchor(panel, Vector2.zero);
+        panel.GetComponent<Image>().raycastTarget = true;
+
+        CreateCenteredText(
+            "Pause Title",
+            panel,
+            "PAUSED",
+            46,
+            FontStyle.Bold,
+            new Color(0.38f, 0.9f, 0.91f),
+            new Vector2(0f, 128f),
+            new Vector2(540f, 68f));
+
+        CreateCenteredText(
+            "Pause Instructions",
+            panel,
+            "Press Esc or select Resume to continue",
+            20,
+            FontStyle.Normal,
+            new Color(0.86f, 0.93f, 0.96f),
+            new Vector2(0f, 64f),
+            new Vector2(540f, 40f));
+
+        CreateCenteredButton(
+            "Resume Button",
+            panel,
+            "RESUME",
+            new Color(0.08f, 0.42f, 0.5f, 1f),
+            new Vector2(0f, -24f),
+            () => gameManager.ResumeGame());
+
+        CreateCenteredButton(
+            "Main Menu Button",
+            panel,
+            "MAIN MENU",
+            new Color(0.13f, 0.34f, 0.4f, 1f),
+            new Vector2(0f, -108f),
+            () => gameManager.ReturnToMainMenu());
+
+        pauseOverlay.SetActive(false);
     }
 
     private RectTransform CreateImage(
@@ -400,5 +556,94 @@ public class GameplayHUD : MonoBehaviour
         label.verticalOverflow = VerticalWrapMode.Truncate;
         label.raycastTarget = false;
         return label;
+    }
+
+    private Text CreateCenteredText(
+        string objectName,
+        Transform parent,
+        string text,
+        int fontSize,
+        FontStyle fontStyle,
+        Color color,
+        Vector2 position,
+        Vector2 size)
+    {
+        Text label = CreateText(
+            objectName,
+            parent,
+            text,
+            fontSize,
+            fontStyle,
+            color,
+            Vector2.zero,
+            size);
+        SetCenteredAnchor(label.rectTransform, position);
+        label.alignment = TextAnchor.MiddleCenter;
+        return label;
+    }
+
+    private Button CreateCenteredButton(
+        string objectName,
+        Transform parent,
+        string label,
+        Color color,
+        Vector2 position,
+        Action onClick)
+    {
+        RectTransform buttonRect = CreateImage(
+            objectName,
+            parent,
+            color,
+            Vector2.zero,
+            new Vector2(420f, 64f));
+        SetCenteredAnchor(buttonRect, position);
+
+        Image buttonImage = buttonRect.GetComponent<Image>();
+        buttonImage.raycastTarget = true;
+
+        Button button = buttonRect.gameObject.AddComponent<Button>();
+        button.targetGraphic = buttonImage;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.onClick.AddListener(() => onClick());
+
+        ColorBlock colors = button.colors;
+        colors.normalColor = color;
+        colors.highlightedColor = new Color(0.18f, 0.62f, 0.68f, 1f);
+        colors.pressedColor = new Color(0.12f, 0.48f, 0.54f, 1f);
+        button.colors = colors;
+
+        Text buttonText = CreateText(
+            "Label",
+            buttonRect,
+            label,
+            24,
+            FontStyle.Bold,
+            Color.white,
+            Vector2.zero,
+            Vector2.zero);
+        RectTransform textRect = buttonText.rectTransform;
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.pivot = new Vector2(0.5f, 0.5f);
+        textRect.offsetMin = Vector2.zero;
+        textRect.offsetMax = Vector2.zero;
+        buttonText.alignment = TextAnchor.MiddleCenter;
+
+        return button;
+    }
+
+    private static void SetTopRightAnchor(RectTransform rectTransform)
+    {
+        rectTransform.anchorMin = new Vector2(1f, 1f);
+        rectTransform.anchorMax = new Vector2(1f, 1f);
+        rectTransform.pivot = new Vector2(1f, 1f);
+    }
+
+    private static void SetCenteredAnchor(RectTransform rectTransform, Vector2 position)
+    {
+        rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        rectTransform.anchoredPosition = position;
     }
 }

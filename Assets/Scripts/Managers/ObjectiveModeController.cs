@@ -51,7 +51,8 @@ public class ObjectiveModeController : MonoBehaviour
         new StageDefinition
         {
             displayName = "Laut Dalam",
-            cumulativeScoreTarget = 600,
+            cumulativeScoreTarget = 500,
+            requiredSizeLevel = 5,
             requiredPredatorFish = 1,
             smallFishWeight = 40,
             mediumFishWeight = 35,
@@ -409,21 +410,22 @@ public class ObjectiveModeController : MonoBehaviour
             return string.Empty;
         }
 
+        string objective = string.Empty;
         if (stage.requiredSizeLevel > 0)
         {
-            return $"GROW TO SIZE {stage.requiredSizeLevel}  ({playerController.SizeLevel}/{stage.requiredSizeLevel})";
+            objective = $"SIZE {playerController.SizeLevel}/{stage.requiredSizeLevel}";
         }
 
         if (stage.requiredMediumFish > 0)
         {
-            return $"EAT MEDIUM FISH  ({mediumFishConsumed}/{stage.requiredMediumFish})";
+            objective = $"MEDIUM {mediumFishConsumed}/{stage.requiredMediumFish}";
         }
 
         if (stage.requiredPredatorFish > 0)
         {
-            return $"EAT LARGE FISH  ({predatorFishConsumed}/{stage.requiredPredatorFish})";
+            objective += $"  LARGE {predatorFishConsumed}/{stage.requiredPredatorFish}";
         }
 
-        return "REACH THE SCORE TARGET";
+        return string.IsNullOrEmpty(objective) ? "REACH THE SCORE TARGET" : objective;
     }
 }

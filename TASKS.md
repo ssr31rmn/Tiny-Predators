@@ -970,9 +970,9 @@ dapat dipanggil oleh sistem lain. - Tidak ada transisi state ganda.
 dalam satu sesi.
 
 **Aturan level:** - Level 1: skor kumulatif 100 dan Player mencapai
-ukuran 3. - Level 2: skor kumulatif 300 dan Player memangsa 4 ikan
-sedang. - Level 3: skor kumulatif 600 dan Player memangsa 1 ikan besar.
-Skor dan ukuran tetap dibawa antarleval.
+growth level 3. - Level 2: skor kumulatif 300 dan Player memangsa 4 ikan
+sedang. - Level 3: skor kumulatif 500, Player mencapai growth level 5,
+dan memangsa 1 ikan besar. Skor dan ukuran tetap dibawa antarleval.
 
 **Panduan implementasi:** 1. Simpan konfigurasi target, objective,
 komposisi spawn, dan warna latar tiap level. 2. Periksa target skor serta

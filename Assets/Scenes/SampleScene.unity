@@ -895,8 +895,8 @@ MonoBehaviour:
     backgroundTint: {r: 0.9, g: 1, b: 0.9, a: 1}
     accentColor: {r: 0.55, g: 0.95, b: 0.58, a: 1}
   - displayName: Laut Dalam
-    cumulativeScoreTarget: 600
-    requiredSizeLevel: 0
+    cumulativeScoreTarget: 500
+    requiredSizeLevel: 5
     requiredMediumFish: 0
     requiredPredatorFish: 1
     smallFishWeight: 40

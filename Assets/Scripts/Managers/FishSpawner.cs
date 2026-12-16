@@ -24,6 +24,7 @@ public class FishSpawner : MonoBehaviour
     private ContactFilter2D contactFilter;
     private Camera mainCamera;
     private PlayerController player;
+    private PlayerGrowth playerGrowth;
     private bool initialPopulationSpawned;
 
     public int ActiveFishCount
@@ -86,6 +87,8 @@ public class FishSpawner : MonoBehaviour
     private void Awake()
     {
         mainCamera = Camera.main;
+        player = FindAnyObjectByType<PlayerController>();
+        playerGrowth = player != null ? player.GetComponent<PlayerGrowth>() : null;
         if (!ValidateConfiguration())
         {
             enabled = false;
@@ -96,7 +99,6 @@ public class FishSpawner : MonoBehaviour
         contactFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
         contactFilter.useTriggers = true;
 
-        player = FindAnyObjectByType<PlayerController>();
         TrackExistingFish();
     }
 
@@ -132,6 +134,12 @@ public class FishSpawner : MonoBehaviour
             || predatorPrefab.GetComponent<Fish>() == null)
         {
             Debug.LogError("Every FishSpawner prefab must have a Fish component on its root.", this);
+            return false;
+        }
+
+        if (player == null || playerGrowth == null)
+        {
+            Debug.LogError("FishSpawner requires a PlayerController with PlayerGrowth in the scene.", this);
             return false;
         }
 
@@ -187,7 +195,14 @@ public class FishSpawner : MonoBehaviour
             return false;
         }
 
-        GameObject prefab = ChooseFishPrefab();
+        int tier = ChooseFishTier();
+        if (tier == 0)
+        {
+            Debug.LogError("FishSpawner could not choose a tier for the player's current growth level.", this);
+            return false;
+        }
+
+        GameObject prefab = GetPrefabForTier(tier);
         if (!TryFindSpawnPosition(out Vector2 position))
         {
             Debug.LogWarning("FishSpawner could not find a clear spawn position in the configured area.", this);
@@ -203,23 +218,68 @@ public class FishSpawner : MonoBehaviour
             return false;
         }
 
+        spawnedFishComponent.ConfigureTier(tier);
         spawnedFish.Add(spawnedFishComponent);
         Physics2D.SyncTransforms();
         return true;
     }
 
-    private GameObject ChooseFishPrefab()
+    private int ChooseFishTier()
     {
-        int totalWeight = smallFishWeight + mediumFishWeight + predatorWeight;
-        int selection = Random.Range(0, totalWeight);
+        int maximumUnlockedTier = Mathf.Clamp(player.SizeLevel + 1, 1, Fish.MaximumTier);
+        int totalWeight = 0;
+        for (int tier = 1; tier <= maximumUnlockedTier; tier++)
+        {
+            totalWeight += GetWeightForTier(tier);
+        }
 
-        if (selection < smallFishWeight)
+        if (totalWeight <= 0)
+        {
+            return 0;
+        }
+
+        int selection = Random.Range(0, totalWeight);
+        for (int tier = 1; tier <= maximumUnlockedTier; tier++)
+        {
+            int tierWeight = GetWeightForTier(tier);
+            if (selection < tierWeight)
+            {
+                return tier;
+            }
+
+            selection -= tierWeight;
+        }
+
+        return 0;
+    }
+
+    private int GetWeightForTier(int tier)
+    {
+        int groupWeight;
+        if (tier <= 2)
+        {
+            groupWeight = smallFishWeight;
+        }
+        else if (tier <= 4)
+        {
+            groupWeight = mediumFishWeight;
+        }
+        else
+        {
+            groupWeight = predatorWeight;
+        }
+
+        return groupWeight / 2 + groupWeight % 2;
+    }
+
+    private GameObject GetPrefabForTier(int tier)
+    {
+        if (tier <= 2)
         {
             return smallFishPrefab;
         }
 
-        selection -= smallFishWeight;
-        if (selection < mediumFishWeight)
+        if (tier <= 4)
         {
             return mediumFishPrefab;
         }

@@ -179,12 +179,14 @@ Game harus memiliki setidaknya empat kategori entitas ikan: - Player:
 karakter yang dikendalikan pemain. - Small Fish: ikan kecil yang dapat
 menjadi mangsa awal pemain. - Medium Fish: ikan berukuran menengah yang
 memiliki interaksi dengan ikan lebih kecil. - Predator: ikan besar yang
-menjadi ancaman bagi pemain.
+menjadi ancaman bagi pemain. Ikan non-player memiliki enam tier yang
+terbuka bertahap seiring pertumbuhan Player.
 
 Kriteria penerimaan: - Setiap kategori memiliki identitas visual yang
 dapat dibedakan. - Setiap ikan memiliki nilai ukuran gameplay yang
 digunakan dalam aturan interaksi. - Ukuran gameplay tidak hanya
-ditentukan berdasarkan besar-kecil tampilan sprite.
+ditentukan berdasarkan besar-kecil tampilan sprite. - Tier 1-6 memiliki
+nilai skor berbeda.
 
 ### FR-05 --- Sistem Memangsa
 
@@ -214,8 +216,8 @@ gameplay pemain. - Pertumbuhan memengaruhi kemampuan pemain dalam
 memangsa ikan berikutnya. - Pertumbuhan tidak terjadi jika pemain
 menyentuh ikan yang tidak dapat dimangsa.
 
-Catatan: nilai pertumbuhan, batas ukuran, dan hubungan antara skor
-dengan ukuran perlu ditentukan melalui balancing dan pengujian.
+Catatan: Player mulai dari growth level 1 dan memiliki batas level 5.
+Setiap tiga poin pertumbuhan menaikkan satu level hingga batas tersebut.
 
 ### FR-07 --- Sistem Skor
 
@@ -225,8 +227,8 @@ Game harus mencatat skor yang diperoleh pemain selama satu sesi
 permainan.
 
 Kriteria penerimaan: - Skor bertambah ketika pemain berhasil memangsa
-ikan. - Nilai dasar ikan kecil/sedang/besar adalah 10/25/50 poin. -
-Skor ditampilkan pada HUD selama permainan. - Skor akhir
+ikan. - Skor tier 1-6 adalah 10/25/50/80/120/175 poin. - Skor
+ditampilkan pada HUD selama permainan. - Skor akhir
 ditampilkan pada layar hasil permainan. - Skor diinisialisasi kembali
 ketika sesi permainan baru dimulai.
 
@@ -266,6 +268,10 @@ spawn tidak membuat jumlah objek bertambah tanpa kendali.
 Jika sistem spawn dinamis terlalu berisiko terhadap jadwal, jumlah ikan
 dapat disediakan sejak awal sesi sebagai penyederhanaan.
 
+Tier maksimum yang dapat spawn adalah growth level Player + 1, dibatasi
+sampai tier 6. Tier 1-2 menggunakan Small Fish, tier 3-4 Medium Fish,
+dan tier 5-6 Predator. Tier 4/5/6 mulai terbuka pada growth level 3/4/5.
+
 ### FR-10 --- Objective Mode
 
 **Prioritas:** Must
@@ -274,9 +280,9 @@ Objective Mode harus memiliki target yang harus dicapai pemain untuk
 memenangkan permainan.
 
 Objective Mode memiliki tiga level dalam satu sesi dengan target skor
-kumulatif 100, 300, dan 600. Level 1 juga meminta Player tumbuh ke ukuran
-3, Level 2 meminta Player memangsa 4 ikan sedang, dan Level 3 meminta
-Player memangsa 1 ikan besar.
+kumulatif 100, 300, dan 500. Level 1 meminta Player tumbuh ke level 3,
+Level 2 meminta Player memangsa 4 ikan sedang, dan Level 3 meminta Player
+mencapai level 5 serta memangsa 1 ikan besar.
 
 Saat berpindah level, permainan menampilkan transisi singkat, mengubah
 warna latar, dan menyesuaikan bobot spawn ikan. Skor dan ukuran Player
@@ -284,9 +290,10 @@ tetap dibawa ke level berikutnya.
 
 Kriteria penerimaan: - HUD menampilkan level, skor menuju target level,
 dan objective aktif. - Level berikutnya baru dimulai setelah target skor
-dan objective level saat ini terpenuhi. - Victory muncul setelah seluruh
-level selesai. - Jika Player mati sebelum target akhir, game menampilkan
-Game Over. - Endless Mode tidak menjalankan progression Objective Mode.
+dan objective level saat ini terpenuhi. - Victory hanya muncul setelah
+Level 3 mencapai skor 500, Player level 5, dan objective ikan besar
+selesai. - Jika Player mati sebelum target akhir, game menampilkan Game
+Over. - Endless Mode tidak menjalankan progression Objective Mode.
 
 ### FR-11 --- Endless Mode
 
@@ -546,13 +553,13 @@ Beberapa detail belum ditentukan secara numerik atau final. Tim perlu
 menetapkannya sebelum tahap balancing dan finalisasi:
 
 1.  **Target Objective Mode:** baseline tiga level memakai target
-    kumulatif 100/300/600 dan objective yang dijelaskan pada FR-10; nilai
-    akhir masih perlu diseimbangkan lewat playtest.
-2.  **Nilai skor:** baseline ikan kecil/sedang/besar adalah 10/25/50
-    poin; nilai akhir masih perlu diseimbangkan lewat playtest.
-3.  **Nilai pertumbuhan:** seberapa besar ukuran pemain bertambah
-    setelah memangsa setiap jenis ikan.
-4.  **Batas ukuran:** berapa tingkatan ukuran pemain dan ikan.
+    kumulatif 100/300/500; kemenangan akhir juga mensyaratkan growth
+    level 5 dan objective ikan besar.
+2.  **Nilai skor:** tier ikan 1-6 bernilai 10/25/50/80/120/175 poin.
+3.  **Nilai pertumbuhan:** tiga poin menaikkan satu growth level; tiap
+    ikan memberi kontribusi sesuai size level tier-nya.
+4.  **Batas ukuran:** Player memiliki growth level 1-5; tier 5-6 dapat
+    dimangsa saat Player mencapai level 5.
 5.  **Kecepatan:** kecepatan pemain, ikan kecil, ikan sedang, dan
     predator.
 6.  **Jangkauan deteksi predator:** jarak ketika predator mulai mengejar

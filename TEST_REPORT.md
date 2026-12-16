@@ -11,7 +11,7 @@
 
 | # | Skenario Uji | Hasil Audit Kode | Status Play Mode (Unity) |
 |---|---|---|---|
-| 1 | Player (`sizeLevel = 2`) memakan Small Fish (`sizeLevel = 1`) | `FishSizeRules.CanEat(2, 1)` = `true`; `Fish.TryConsume()` hanya 1x; `ScoreManager` +10; `PlayerGrowth` +1 | [ ] Perlu verifikasi Play Mode |
+| 1 | Player mulai di `sizeLevel = 1` dan memakan Small Fish (`sizeLevel = 0`) | `FishSizeRules.CanEat(1, 0)` = `true`; `Fish.TryConsume()` hanya 1x; `ScoreManager` +10; `PlayerGrowth` +1 | [ ] Perlu verifikasi Play Mode |
 | 2 | Player mencoba memakan Medium Fish (`sizeLevel = 2`) saat masih lebih kecil/sama | `CanEat(2, 2)` = `false`; `SizeRelation.EqualSize` tidak memanggil `TryConsume()` | [ ] Perlu verifikasi Play Mode |
 | 3 | Player mencoba memakan Predator (`sizeLevel = 3`) saat masih lebih kecil | `CanEat(2, 3)` = `false`; `SizeRelation.FishIsLarger` memicu `PlayerHealth.HandleLargerFishDetected` → Player mati | [ ] Perlu verifikasi Play Mode |
 | 4 | Player memakan target setelah `sizeLevel` tumbuh (`>= 3` makan Medium, `>= 4` makan Predator) | `FishInteractionDetector.GetRelation` membaca `player.SizeLevel` terkini, bukan `localScale` | [ ] Perlu verifikasi Play Mode |
@@ -45,14 +45,14 @@
 | # | Skenario Uji | Hasil Audit Kode | Status Play Mode (Unity) |
 |---|---|---|---|
 | 1 | Objective Mode dimulai dari Main Menu | `MainMenuController.StartObjectiveMode()` → `Time.timeScale = 1` → state `Playing` | [ ] Perlu verifikasi Play Mode |
-| 2 | Pertumbuhan belum mencapai target dan permainan berlanjut | `CheckForVictory` hanya memicu `ShowVictory()` saat `sizeLevel >= maximumSizeLevel (5)` | [ ] Perlu verifikasi Play Mode |
-| 3 | Pertumbuhan mencapai target dan Victory muncul | `SizeLevelChanged` memanggil `CheckForVictory` → `GameEndScreen` menampilkan `Victory Panel` | [ ] Perlu verifikasi Play Mode |
+| 2 | Skor 500 tercapai sebelum Player mencapai level 5 | Objective Mode tetap Playing sampai objective stage dan growth level 5 terpenuhi | [ ] Perlu verifikasi Play Mode |
+| 3 | Player mencapai level 5 sebelum skor 500 | Objective Mode tetap Playing sampai stage terakhir, objective ikan besar, dan skor 500 terpenuhi | [ ] Perlu verifikasi Play Mode |
 | 4 | Endless Mode dimulai dari Main Menu | `EndlessModeController.StartEndlessSession()` mereset skor dan memulai `Playing` | [ ] Perlu verifikasi Play Mode |
 | 5 | Pertumbuhan tidak memicu Victory di Endless Mode | `ObjectiveModeController.isObjectiveSession` bernilai `false` | [ ] Perlu verifikasi Play Mode |
 | 6 | Player kalah dan Game Over muncul | `PlayerHealth.PlayerDied` → `GameManager.ShowGameOver()` → `Game Over Panel` + skor akhir | [ ] Perlu verifikasi Play Mode |
 | 7 | Restart memulai sesi baru tanpa sisa skor/pertumbuhan | `GameManager.RestartSession(mode)` memuat ulang scene via `SceneManager.LoadScene` | [ ] Perlu verifikasi Play Mode |
 | 8 | Kembali ke Main Menu bekerja | `GameManager.ReturnToMainMenu()` menghapus `pendingRestartMode` dan memuat ulang scene | [ ] Perlu verifikasi Play Mode |
-| 9 | Pause dan Resume bekerja (`Esc`) | `Esc` toggle `PauseGame()` (`timeScale = 0`) / `ResumeGame()` (`timeScale = 1`); tidak aktif di layar akhir | [ ] Perlu verifikasi Play Mode |
+| 9 | Pause dan Resume bekerja (`Esc` dan tombol panel), termasuk Objective Mode | `Keyboard.current` menangani `Esc` pada Input System; panel Pause menyediakan Resume dan Main Menu; Objective Mode tetap aktif saat jeda | [ ] Perlu verifikasi Play Mode |
 
 ---
 
@@ -66,3 +66,15 @@
 ### Hasil Validasi Build
 - `dotnet build Assembly-CSharp.csproj --no-restore`: **Build succeeded (0 Warning, 0 Error)** setelah perubahan terakhir.
 - Pengujian runtime/Play Mode penuh untuk TP-032–TP-035 masih menunggu eksekusi manual di Unity Editor `6000.6.0f1` sebelum status diubah dari `Review` ke `Done`.
+
+---
+
+## 5. TP-036 — Stage Growth, Skor Tier, dan Spawn Bertahap
+
+| # | Skenario Uji | Hasil Audit Kode | Status Play Mode (Unity) |
+|---|---|---|---|
+| 1 | Player growth level 1-5; kemenangan tidak melewati level 5 | Prefab Player menetapkan `MaximumSizeLevel = 5`; Objective juga mensyaratkan skor minimal 500 | [ ] Perlu verifikasi Play Mode |
+| 2 | Skor tier ikan 1-6 | `Fish.ConfigureTier()` menetapkan skor 10/25/50/80/120/175 | [ ] Perlu verifikasi Play Mode |
+| 3 | Tier 4-6 tidak muncul di awal stage | `Player.prefab` mulai di level 1; `FishSpawner` membuka maksimum tier `player.SizeLevel + 1`, jadi awalnya tier 2 saja | [ ] Perlu verifikasi Play Mode |
+| 4 | Tier baru muncul bertahap saat Player tumbuh | Tier 4/5/6 terbuka masing-masing pada growth level 3/4/5 | [ ] Perlu verifikasi Play Mode |
+| 5 | Pertumbuhan dari ikan tier tinggi tidak kehilangan sisa poin | `PlayerGrowth.AddGrowth()` mengulang level-up sampai poin habis atau level maksimum tercapai | [ ] Perlu verifikasi Play Mode |

@@ -177,7 +177,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
   spriteRenderer: {fileID: 0}
-  sizeLevel: 2
+  sizeLevel: 1
 --- !u!114 &6102000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0

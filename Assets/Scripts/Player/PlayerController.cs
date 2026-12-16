@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
@@ -6,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Transform visualRoot;
-    [SerializeField, Min(0)] private int sizeLevel = 2;
+    [SerializeField, Min(0)] private int sizeLevel = 1;
 
     private Rigidbody2D rigidbody2D;
     private Vector2 pendingMovement;
@@ -48,17 +49,31 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float horizontal =
-            Input.GetKey(KeyCode.A) ? -1f :
-            Input.GetKey(KeyCode.D) ? 1f :
-            Input.GetAxisRaw("Horizontal");
+        Vector2 input = Vector2.zero;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            float horizontal =
+                keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? -1f :
+                keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f :
+                0f;
+            float vertical =
+                keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? -1f :
+                keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f :
+                0f;
 
-        float vertical =
-            Input.GetKey(KeyCode.S) ? -1f :
-            Input.GetKey(KeyCode.W) ? 1f :
-            Input.GetAxisRaw("Vertical");
+            input = new Vector2(horizontal, vertical);
+        }
 
-        Vector2 input = new Vector2(horizontal, vertical);
+        Gamepad gamepad = Gamepad.current;
+        if (gamepad != null)
+        {
+            Vector2 gamepadInput = gamepad.leftStick.ReadValue();
+            if (gamepadInput.sqrMagnitude > input.sqrMagnitude)
+            {
+                input = gamepadInput;
+            }
+        }
 
         pendingMovement = input.sqrMagnitude > 1f
             ? input.normalized
