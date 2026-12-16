@@ -39,8 +39,8 @@ Jenis entitas utama: - **Player:** ikan yang dikendalikan pemain. -
 Fish:** ikan menengah yang dapat memangsa ikan lebih kecil. -
 **Predator:** ikan besar yang menjadi ancaman bagi pemain.
 
-Game memiliki dua mode: - **Objective Mode:** pemain menang ketika
-mencapai target pertumbuhan yang ditentukan. - **Endless Mode:**
+Game memiliki dua mode: - **Objective Mode:** pemain menang setelah
+menyelesaikan objective dan target skor setiap level. - **Endless Mode:**
 permainan berlanjut sampai pemain dimangsa; hasil utama berfokus pada
 skor dan survival.
 
@@ -700,8 +700,8 @@ makan berhasil. 4. Tentukan apakah pertumbuhan visual menggunakan skala
 sprite atau sprite/animasi berbeda. 5. Pastikan perubahan visual tidak
 mengubah aturan `sizeLevel` secara tidak sengaja. 6. Tentukan cara
 pertumbuhan memengaruhi ukuran gameplay Player, misalnya melalui level
-atau ambang pertumbuhan. 7. Buat nilai target pertumbuhan yang dapat
-dikonfigurasi untuk Objective Mode.
+atau ambang pertumbuhan. Objective Mode dapat menggunakan ukuran sebagai
+syarat pada objective level tertentu.
 
 **Panduan Inspector:** - Atur nilai awal pertumbuhan dan target melalui
 komponen konfigurasi yang sesuai. - Periksa collider setelah perubahan
@@ -966,26 +966,36 @@ dapat dipanggil oleh sistem lain. - Tidak ada transisi state ganda.
 -   **Peran yang disarankan:** Gameplay
 -   **Dependensi:** TP-015, TP-022
 -   **Status:** Done
--   **Catatan:** Target Objective mengikuti `PlayerGrowth.MaximumSizeLevel` pada prefab Player (saat ini level 5). Uji Play Mode mengonfirmasi skor saja tidak memicu Victory, pertumbuhan sebelum target tetap Playing, dan mencapai level 5 memicu satu Victory.
+**Tujuan:** Menyelesaikan Objective Mode melalui progression tiga level
+dalam satu sesi.
 
-**Tujuan:** Menyelesaikan permainan ketika Player mencapai target
-pertumbuhan.
+**Aturan level:** - Level 1: skor kumulatif 100 dan Player mencapai
+ukuran 3. - Level 2: skor kumulatif 300 dan Player memangsa 4 ikan
+sedang. - Level 3: skor kumulatif 600 dan Player memangsa 1 ikan besar.
+Skor dan ukuran tetap dibawa antarleval.
 
-**Panduan implementasi:** 1. Tentukan target pertumbuhan untuk Objective
-Mode. 2. Baca nilai pertumbuhan Player dari sistem Growth. 3. Periksa
-kondisi target setelah pertumbuhan berhasil diperbarui. 4. Jika target
-tercapai, kirim state Victory ke Game Manager. 5. Pastikan kondisi
-menang tidak dipicu hanya karena skor tinggi. 6. Pastikan kondisi menang
-dan kalah tidak dapat aktif bersamaan. 7. Buat target dapat diatur
-melalui Inspector atau konfigurasi mode.
+**Panduan implementasi:** 1. Simpan konfigurasi target, objective,
+komposisi spawn, dan warna latar tiap level. 2. Periksa target skor serta
+objective setelah skor, ukuran, atau ikan yang dimangsa berubah. 3. Saat
+objective level selesai, jeda gameplay sebentar, tampilkan transisi, lalu
+lanjutkan dengan komposisi ikan level berikutnya. 4. Tampilkan level,
+target skor, dan objective aktif di HUD. 5. Tampilkan Victory hanya
+setelah objective level terakhir selesai. 6. Pastikan kematian tetap
+menghasilkan Game Over dan Endless Mode tidak menjalankan progression.
 
-**Pengujian manual:** - Mulai Objective Mode. - Makan ikan sampai target
-belum tercapai. - Pastikan permainan masih berlangsung. - Capai target
-pertumbuhan. - Pastikan state Victory aktif.
+**Pengujian manual:** - Pastikan Level 1 tidak selesai sebelum skor 100
+dan ukuran 3 tercapai. - Pastikan Level 2 memerlukan skor 300 dan 4 ikan
+sedang yang dimangsa pada level tersebut. - Pastikan Level 3 memerlukan
+skor 600 dan 1 ikan besar yang dimangsa pada level tersebut. - Pastikan
+transisi menjeda gameplay dan melanjutkan setelah jeda singkat. - Pastikan
+Victory hanya muncul setelah semua level selesai; restart kembali ke
+Level 1.
 
-**Acceptance criteria:** - Objective Mode hanya menang berdasarkan
-target pertumbuhan. - Target dapat dikonfigurasi. - Kondisi kemenangan
-diproses satu kali.
+**Acceptance criteria:** - Objective Mode memiliki tiga level berurutan
+dengan objective dan target skor yang ditampilkan. - Progres skor dan
+ukuran terbawa antarleval. - Bobot spawn dan tampilan latar berubah saat
+level berganti. - Kondisi kemenangan dan kalah tidak dapat aktif
+bersamaan.
 
 **Output:** Objective Mode.
 
@@ -1305,12 +1315,12 @@ yang belum ditangani.
 sesuai desain.
 
 **Skenario uji minimum:** 1. Objective Mode dimulai dari Main Menu. 2.
-Pertumbuhan belum mencapai target dan permainan berlanjut. 3.
-Pertumbuhan mencapai target dan Victory muncul. 4. Endless Mode dimulai
-dari Main Menu. 5. Pertumbuhan tidak memicu Victory di Endless Mode. 6.
-Player kalah dan Game Over muncul. 7. Restart memulai sesi baru. 8.
-Kembali ke Main Menu bekerja. 9. Pause dan Resume bekerja jika sudah
-diimplementasikan.
+Level 1 hanya selesai setelah skor dan target ukuran tercapai. 3.
+Objective Level 2 dan 3, perubahan spawn, serta transisi berjalan sesuai
+konfigurasi. 4. Victory muncul setelah Level 3 selesai. 5. Endless Mode
+tidak menampilkan objective atau transisi level. 6. Player kalah dan
+Game Over muncul. 7. Restart memulai Objective Mode kembali dari Level
+1. 8. Kembali ke Main Menu bekerja. 9. Pause dan Resume bekerja.
 
 **Acceptance criteria:** - Kedua mode mengikuti aturan masing-masing. -
 Panel UI sesuai status game. - Restart tidak membawa skor atau
@@ -1365,7 +1375,7 @@ terhadap fitur inti.
 **Panduan implementasi:** 1. Uji kecepatan Player dan setiap jenis ikan.
 2. Sesuaikan radius deteksi AI. 3. Sesuaikan interval dan jumlah
 maksimum spawn. 4. Sesuaikan nilai pertumbuhan dan skor. 5. Sesuaikan
-target pertumbuhan Objective Mode. 6. Pastikan pemain memiliki
+target skor dan syarat objective setiap level. 6. Pastikan pemain memiliki
 kesempatan untuk menghindari Predator. 7. Lakukan perubahan bertahap dan
 catat nilai sebelum/sesudah.
 
@@ -1698,8 +1708,9 @@ terakhir.
 
 1.  **Ukuran gameplay bukan skala sprite.** Gunakan atribut seperti
     `sizeLevel` untuk menentukan siapa dapat memakan siapa.
-2.  **Objective Mode menang berdasarkan pertumbuhan.** Skor tidak boleh
-    menjadi syarat kemenangan mode ini.
+2.  **Objective Mode menang setelah seluruh objective level terpenuhi.**
+    Pertumbuhan membuka akses memangsa ikan lebih besar dan menjadi
+    syarat khusus Level 1, bukan satu-satunya target kemenangan.
 3.  **Endless Mode berakhir saat Player mati.** Pertumbuhan tidak memicu
     Victory pada mode ini.
 4.  **Input menggunakan Input Manager (Old).** Jangan mencampur API

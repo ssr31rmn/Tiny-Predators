@@ -870,6 +870,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bb388266ff4fbba2d0a2ffb97d7345, type: 3}
   m_Name: ""
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveModeController
+  fishSpawner: {fileID: 488214274}
+  stageBackground: {fileID: 1558310666}
+  stageTransitionSeconds: 2
+  stages:
+  - displayName: Terumbu Dangkal
+    cumulativeScoreTarget: 100
+    requiredSizeLevel: 3
+    requiredMediumFish: 0
+    requiredPredatorFish: 0
+    smallFishWeight: 75
+    mediumFishWeight: 20
+    predatorWeight: 5
+    backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    accentColor: {r: 0.35, g: 0.9, b: 0.95, a: 1}
+  - displayName: Karang Terbuka
+    cumulativeScoreTarget: 300
+    requiredSizeLevel: 0
+    requiredMediumFish: 4
+    requiredPredatorFish: 0
+    smallFishWeight: 55
+    mediumFishWeight: 35
+    predatorWeight: 10
+    backgroundTint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    accentColor: {r: 0.55, g: 0.95, b: 0.58, a: 1}
+  - displayName: Laut Dalam
+    cumulativeScoreTarget: 600
+    requiredSizeLevel: 0
+    requiredMediumFish: 0
+    requiredPredatorFish: 1
+    smallFishWeight: 40
+    mediumFishWeight: 35
+    predatorWeight: 25
+    backgroundTint: {r: 0.82, g: 0.88, b: 1, a: 1}
+    accentColor: {r: 0.7, g: 0.68, b: 1, a: 1}
 --- !u!114 &815971744
 MonoBehaviour:
   m_ObjectHideFlags: 0

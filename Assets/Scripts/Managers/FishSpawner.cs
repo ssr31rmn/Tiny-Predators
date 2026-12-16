@@ -24,6 +24,7 @@ public class FishSpawner : MonoBehaviour
     private ContactFilter2D contactFilter;
     private Camera mainCamera;
     private PlayerController player;
+    private bool initialPopulationSpawned;
 
     public int ActiveFishCount
     {
@@ -34,7 +35,55 @@ public class FishSpawner : MonoBehaviour
         }
     }
 
-    private void Start()
+    public bool SetSpawnWeights(int smallWeight, int mediumWeight, int largeWeight)
+    {
+        if (smallWeight < 0 || mediumWeight < 0 || largeWeight < 0
+            || smallWeight + mediumWeight + largeWeight <= 0)
+        {
+            Debug.LogError("FishSpawner requires non-negative weights with at least one positive value.", this);
+            return false;
+        }
+
+        smallFishWeight = smallWeight;
+        mediumFishWeight = mediumWeight;
+        predatorWeight = largeWeight;
+        return true;
+    }
+
+    public bool ResetFishPopulation()
+    {
+        if (!isActiveAndEnabled || mainCamera == null)
+        {
+            Debug.LogError("FishSpawner must be active and initialized before resetting its fish population.", this);
+            return false;
+        }
+
+        foreach (Fish fish in spawnedFish)
+        {
+            if (fish != null)
+            {
+                fish.gameObject.SetActive(false);
+                Destroy(fish.gameObject);
+            }
+        }
+
+        spawnedFish.Clear();
+        Physics2D.SyncTransforms();
+
+        int fishToSpawn = Mathf.Min(initialFishCount, maximumFishCount);
+        initialPopulationSpawned = true;
+        for (int i = 0; i < fishToSpawn; i++)
+        {
+            if (!TrySpawnFish())
+            {
+                break;
+            }
+        }
+
+        return fishToSpawn == 0 || ActiveFishCount > 0;
+    }
+
+    private void Awake()
     {
         mainCamera = Camera.main;
         if (!ValidateConfiguration())
@@ -49,14 +98,22 @@ public class FishSpawner : MonoBehaviour
 
         player = FindAnyObjectByType<PlayerController>();
         TrackExistingFish();
+    }
 
-        int initialCount = Mathf.Min(initialFishCount, maximumFishCount - ActiveFishCount);
-        for (int i = 0; i < initialCount; i++)
+    private void Start()
+    {
+        if (!initialPopulationSpawned)
         {
-            if (!TrySpawnFish())
+            int initialCount = Mathf.Min(initialFishCount, maximumFishCount - ActiveFishCount);
+            for (int i = 0; i < initialCount; i++)
             {
-                break;
+                if (!TrySpawnFish())
+                {
+                    break;
+                }
             }
+
+            initialPopulationSpawned = true;
         }
 
         StartCoroutine(SpawnRoutine());

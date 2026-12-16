@@ -93,11 +93,13 @@ public class GameEndScreen : MonoBehaviour
         victoryPanel = CreatePanel(
             "Victory Panel",
             "VICTORY!",
+            "ALL OBJECTIVES COMPLETE",
             new Color(0.26f, 0.78f, 0.59f),
             out victoryScoreText);
         gameOverPanel = CreatePanel(
             "Game Over Panel",
             "GAME OVER",
+            "Your journey ends here",
             new Color(0.94f, 0.42f, 0.35f),
             out gameOverScoreText);
 
@@ -108,6 +110,7 @@ public class GameEndScreen : MonoBehaviour
     private GameObject CreatePanel(
         string objectName,
         string title,
+        string message,
         Color accentColor,
         out Text scoreText)
     {
@@ -131,7 +134,7 @@ public class GameEndScreen : MonoBehaviour
         CreateText(
             "Message",
             panel,
-            "Your session has ended",
+            message,
             22,
             FontStyle.Normal,
             Color.white,
@@ -193,7 +196,8 @@ public class GameEndScreen : MonoBehaviour
 
         if (showVictory)
         {
-            victoryScoreText.text = $"FINAL SCORE  {scoreManager.CurrentScore}";
+            victoryScoreText.text =
+                $"FINAL SCORE  {scoreManager.CurrentScore} / {objectiveModeController.TotalScoreTarget}";
         }
         else if (showGameOver)
         {

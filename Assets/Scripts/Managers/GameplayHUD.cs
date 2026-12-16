@@ -7,9 +7,17 @@ public class GameplayHUD : MonoBehaviour
     private ScoreManager scoreManager;
     private PlayerGrowth playerGrowth;
     private PlayerController playerController;
+    private ObjectiveModeController objectiveModeController;
     private Text scoreText;
     private Text growthText;
+    private Text stageText;
+    private Text stageObjectiveText;
     private Image growthProgressFill;
+    private RectTransform stageTransitionPanel;
+    private Image stageTransitionPanelImage;
+    private Text stageTransitionTitle;
+    private Text stageTransitionName;
+    private Text stageTransitionObjective;
     private GameManager gameManager;
     private Canvas hudCanvas;
     private Sprite progressFillSprite;
@@ -17,6 +25,7 @@ public class GameplayHUD : MonoBehaviour
     private void Awake()
     {
         gameManager = GetComponent<GameManager>();
+        objectiveModeController = GetComponent<ObjectiveModeController>();
         scoreManager = FindAnyObjectByType<ScoreManager>();
         playerGrowth = FindAnyObjectByType<PlayerGrowth>();
 
@@ -51,6 +60,13 @@ public class GameplayHUD : MonoBehaviour
             HandleScoreChanged(scoreManager.CurrentScore);
         }
 
+        if (objectiveModeController != null)
+        {
+            objectiveModeController.StageChanged += HandleStageChanged;
+            objectiveModeController.StageProgressChanged += HandleStageProgressChanged;
+            UpdateObjectiveDisplay();
+        }
+
         if (playerGrowth != null)
         {
             playerGrowth.GrowthChanged += HandleGrowthChanged;
@@ -76,6 +92,12 @@ public class GameplayHUD : MonoBehaviour
         if (scoreManager != null)
         {
             scoreManager.ScoreChanged -= HandleScoreChanged;
+        }
+
+        if (objectiveModeController != null)
+        {
+            objectiveModeController.StageChanged -= HandleStageChanged;
+            objectiveModeController.StageProgressChanged -= HandleStageProgressChanged;
         }
 
         if (playerGrowth != null)
@@ -116,7 +138,7 @@ public class GameplayHUD : MonoBehaviour
             canvasObject.transform,
             new Color(0.02f, 0.09f, 0.14f, 0.9f),
             new Vector2(32f, -32f),
-            new Vector2(420f, 164f));
+            new Vector2(420f, 210f));
 
         CreateText(
             "Title",
@@ -145,22 +167,22 @@ public class GameplayHUD : MonoBehaviour
             20,
             FontStyle.Normal,
             new Color(0.86f, 0.93f, 0.96f),
-            new Vector2(24f, -92f),
+            new Vector2(24f, -82f),
             new Vector2(360f, 30f));
 
         RectTransform progressBar = CreateImage(
             "Growth Bar",
             panel,
             new Color(0.1f, 0.2f, 0.25f, 1f),
-            new Vector2(24f, -132f),
-            new Vector2(360f, 12f));
+            new Vector2(24f, -116f),
+            new Vector2(360f, 10f));
 
         growthProgressFill = CreateImage(
             "Fill",
             progressBar,
             new Color(0.23f, 0.83f, 0.84f, 1f),
             Vector2.zero,
-            new Vector2(360f, 12f)).GetComponent<Image>();
+            new Vector2(360f, 10f)).GetComponent<Image>();
         progressFillSprite = Sprite.Create(
             Texture2D.whiteTexture,
             new Rect(0f, 0f, 1f, 1f),
@@ -169,11 +191,128 @@ public class GameplayHUD : MonoBehaviour
         growthProgressFill.type = Image.Type.Filled;
         growthProgressFill.fillMethod = Image.FillMethod.Horizontal;
         growthProgressFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+
+        stageText = CreateText(
+            "Stage Text",
+            panel,
+            string.Empty,
+            18,
+            FontStyle.Bold,
+            new Color(0.38f, 0.9f, 0.91f),
+            new Vector2(24f, -140f),
+            new Vector2(360f, 24f));
+
+        stageObjectiveText = CreateText(
+            "Stage Objective Text",
+            panel,
+            string.Empty,
+            16,
+            FontStyle.Normal,
+            new Color(0.86f, 0.93f, 0.96f),
+            new Vector2(24f, -168f),
+            new Vector2(360f, 24f));
+
+        stageTransitionPanel = CreateImage(
+            "Stage Transition Panel",
+            canvasObject.transform,
+            new Color(0.02f, 0.09f, 0.14f, 0.96f),
+            Vector2.zero,
+            new Vector2(620f, 230f));
+        stageTransitionPanel.anchorMin = new Vector2(0.5f, 0.5f);
+        stageTransitionPanel.anchorMax = new Vector2(0.5f, 0.5f);
+        stageTransitionPanel.pivot = new Vector2(0.5f, 0.5f);
+        stageTransitionPanelImage = stageTransitionPanel.GetComponent<Image>();
+
+        stageTransitionTitle = CreateText(
+            "Stage Transition Title",
+            stageTransitionPanel,
+            string.Empty,
+            28,
+            FontStyle.Bold,
+            Color.white,
+            new Vector2(30f, -38f),
+            new Vector2(560f, 42f));
+        stageTransitionTitle.alignment = TextAnchor.MiddleCenter;
+
+        stageTransitionName = CreateText(
+            "Stage Transition Name",
+            stageTransitionPanel,
+            string.Empty,
+            34,
+            FontStyle.Bold,
+            new Color(0.38f, 0.9f, 0.91f),
+            new Vector2(30f, -88f),
+            new Vector2(560f, 48f));
+        stageTransitionName.alignment = TextAnchor.MiddleCenter;
+
+        stageTransitionObjective = CreateText(
+            "Stage Transition Objective",
+            stageTransitionPanel,
+            string.Empty,
+            20,
+            FontStyle.Normal,
+            Color.white,
+            new Vector2(30f, -152f),
+            new Vector2(560f, 34f));
+        stageTransitionObjective.alignment = TextAnchor.MiddleCenter;
+
+        stageText.gameObject.SetActive(false);
+        stageObjectiveText.gameObject.SetActive(false);
+        stageTransitionPanel.gameObject.SetActive(false);
     }
 
-    private void HandleScoreChanged(int score)
+    private void HandleScoreChanged(int _)
     {
-        scoreText.text = $"SCORE  {score}";
+        UpdateObjectiveDisplay();
+    }
+
+    private void HandleStageChanged(int stageNumber, string stageName)
+    {
+        UpdateObjectiveDisplay();
+        if (objectiveModeController == null || !objectiveModeController.IsTransitioning)
+        {
+            return;
+        }
+
+        stageTransitionTitle.text = $"LEVEL {stageNumber} UNLOCKED";
+        stageTransitionName.text = stageName.ToUpperInvariant();
+        stageTransitionObjective.text = objectiveModeController.GetCurrentStageObjective();
+        stageTransitionTitle.color = objectiveModeController.CurrentStageAccentColor;
+        stageTransitionPanelImage.color = new Color(0.02f, 0.09f, 0.14f, 0.96f);
+        stageTransitionPanel.gameObject.SetActive(true);
+    }
+
+    private void HandleStageProgressChanged()
+    {
+        UpdateObjectiveDisplay();
+    }
+
+    private void UpdateObjectiveDisplay()
+    {
+        if (scoreText == null || scoreManager == null)
+        {
+            return;
+        }
+
+        bool showObjective = objectiveModeController != null
+            && objectiveModeController.IsObjectiveSession;
+        if (stageText != null)
+        {
+            stageText.gameObject.SetActive(showObjective);
+            stageObjectiveText.gameObject.SetActive(showObjective);
+        }
+
+        if (!showObjective)
+        {
+            scoreText.text = $"SCORE  {scoreManager.CurrentScore}";
+            return;
+        }
+
+        scoreText.text =
+            $"SCORE  {scoreManager.CurrentScore} / {objectiveModeController.CurrentStageScoreTarget}";
+        stageText.text =
+            $"LEVEL {objectiveModeController.CurrentStageNumber}/{objectiveModeController.StageCount}  {objectiveModeController.CurrentStageName.ToUpperInvariant()}";
+        stageObjectiveText.text = objectiveModeController.GetCurrentStageObjective();
     }
 
     private void HandleGrowthChanged()
@@ -198,6 +337,13 @@ public class GameplayHUD : MonoBehaviour
         {
             hudCanvas.gameObject.SetActive(state == GameState.Playing || state == GameState.Paused);
         }
+
+        if (state != GameState.Paused && stageTransitionPanel != null)
+        {
+            stageTransitionPanel.gameObject.SetActive(false);
+        }
+
+        UpdateObjectiveDisplay();
     }
 
     private RectTransform CreateImage(

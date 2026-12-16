@@ -9,7 +9,10 @@ Pemain mengendalikan seekor ikan kecil di arena bawah laut, memangsa ikan yang b
 ## Mode Permainan
 
 1. **Objective Mode**
-   - Pemain harus mencapai target pertumbuhan maksimum (`sizeLevel = 5`) untuk meraih **Victory**.
+   - Selesaikan tiga level dalam satu sesi dengan target skor kumulatif **100 / 300 / 600**.
+   - Level 1 meminta pemain tumbuh ke ukuran 3, Level 2 meminta 4 ikan sedang, dan Level 3 meminta 1 ikan besar.
+   - Setiap level mengubah komposisi spawn dan warna latar; skor dan ukuran ikan tetap terbawa saat berpindah level.
+   - Skor dasar ikan kecil/sedang/besar adalah **10 / 25 / 50** poin.
    - Jika pemain dimangsa ikan lebih besar sebelum target tercapai, permainan berakhir dengan **Game Over**.
 2. **Endless Mode**
    - Tidak ada target kemenangan; pemain bertahan hidup dan mengumpulkan skor setinggi mungkin.

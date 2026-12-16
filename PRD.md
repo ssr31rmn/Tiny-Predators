@@ -100,7 +100,8 @@ kembali ke Main Menu. - Build game yang dapat dijalankan pada Windows.
 Fitur berikut tidak menjadi prioritas versi awal dan hanya dapat
 dipertimbangkan apabila seluruh kebutuhan utama telah stabil: -
 Multiplayer atau permainan online. - Sistem akun dan penyimpanan
-cloud. - Banyak level atau arena dengan progres antartingkat. - Sistem
+cloud. - Banyak level tambahan atau arena bercabang di luar tiga level
+Objective Mode. - Sistem
 inventaris, equipment, atau skill. - Pohon evolusi dan variasi kemampuan
 kompleks. - AI berbasis machine learning. - Pathfinding atau simulasi
 perilaku kawanan yang kompleks. - Sistem leaderboard online. -
@@ -224,8 +225,8 @@ Game harus mencatat skor yang diperoleh pemain selama satu sesi
 permainan.
 
 Kriteria penerimaan: - Skor bertambah ketika pemain berhasil memangsa
-ikan. - Besarnya skor mengikuti nilai yang ditentukan untuk jenis ikan
-terkait. - Skor ditampilkan pada HUD selama permainan. - Skor akhir
+ikan. - Nilai dasar ikan kecil/sedang/besar adalah 10/25/50 poin. -
+Skor ditampilkan pada HUD selama permainan. - Skor akhir
 ditampilkan pada layar hasil permainan. - Skor diinisialisasi kembali
 ketika sesi permainan baru dimulai.
 
@@ -272,16 +273,20 @@ dapat disediakan sejak awal sesi sebagai penyederhanaan.
 Objective Mode harus memiliki target yang harus dicapai pemain untuk
 memenangkan permainan.
 
-Kriteria penerimaan: - Target permainan ditampilkan atau dijelaskan
-kepada pemain. - Target dapat berupa skor atau tingkat pertumbuhan yang
-ditentukan. - Pemain memperoleh kondisi Victory ketika target
-tercapai. - Jika pemain mati sebelum target tercapai, game menampilkan
-Game Over. - Setelah Victory, permainan berhenti menerima input
-gameplay.
+Objective Mode memiliki tiga level dalam satu sesi dengan target skor
+kumulatif 100, 300, dan 600. Level 1 juga meminta Player tumbuh ke ukuran
+3, Level 2 meminta Player memangsa 4 ikan sedang, dan Level 3 meminta
+Player memangsa 1 ikan besar.
 
-Catatan: jenis target final dan nilai target harus diputuskan sebelum
-balancing akhir. Untuk versi awal, gunakan satu jenis target yang paling
-mudah diukur dan diuji.
+Saat berpindah level, permainan menampilkan transisi singkat, mengubah
+warna latar, dan menyesuaikan bobot spawn ikan. Skor dan ukuran Player
+tetap dibawa ke level berikutnya.
+
+Kriteria penerimaan: - HUD menampilkan level, skor menuju target level,
+dan objective aktif. - Level berikutnya baru dimulai setelah target skor
+dan objective level saat ini terpenuhi. - Victory muncul setelah seluruh
+level selesai. - Jika Player mati sebelum target akhir, game menampilkan
+Game Over. - Endless Mode tidak menjalankan progression Objective Mode.
 
 ### FR-11 --- Endless Mode
 
@@ -302,7 +307,7 @@ mati. - Skor akhir ditampilkan pada layar Game Over.
 Game harus menampilkan informasi penting selama permainan berlangsung.
 
 Informasi minimum: - Skor pemain. - Indikator ukuran atau pertumbuhan
-pemain. - Informasi target Objective Mode ketika mode tersebut aktif. -
+pemain. - Level dan objective aktif ketika Objective Mode berjalan. -
 Tombol atau petunjuk Pause.
 
 Kriteria penerimaan: - Informasi diperbarui ketika skor atau ukuran
@@ -540,10 +545,11 @@ Must berikut berhasil diuji:
 Beberapa detail belum ditentukan secara numerik atau final. Tim perlu
 menetapkannya sebelum tahap balancing dan finalisasi:
 
-1.  **Target Objective Mode:** apakah target berupa skor atau
-    ukuran/level pertumbuhan. Disarankan memilih satu target utama untuk
-    versi awal.
-2.  **Nilai skor:** berapa skor yang diberikan setiap jenis ikan.
+1.  **Target Objective Mode:** baseline tiga level memakai target
+    kumulatif 100/300/600 dan objective yang dijelaskan pada FR-10; nilai
+    akhir masih perlu diseimbangkan lewat playtest.
+2.  **Nilai skor:** baseline ikan kecil/sedang/besar adalah 10/25/50
+    poin; nilai akhir masih perlu diseimbangkan lewat playtest.
 3.  **Nilai pertumbuhan:** seberapa besar ukuran pemain bertambah
     setelah memangsa setiap jenis ikan.
 4.  **Batas ukuran:** berapa tingkatan ukuran pemain dan ikan.
