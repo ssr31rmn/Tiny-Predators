@@ -4,8 +4,6 @@ using UnityEngine;
 [RequireComponent(typeof(Fish))]
 public class FishMovement : MonoBehaviour
 {
-    private const float CameraEdgePadding = 0.25f;
-
     [SerializeField, Min(0.1f)] private float directionChangeInterval = 2.5f;
     [SerializeField, Min(0f)] private float fleeDetectionRadius = 3.5f;
     [SerializeField, Min(0f)] private float fleeSpeed = 2.5f;
@@ -27,6 +25,8 @@ public class FishMovement : MonoBehaviour
     private float nextThreatCheckTime;
     private bool isFleeing;
     private bool hasMovementOverride;
+    private bool hasEnteredCameraView;
+    private bool despawnQueued;
     private readonly Collider2D[] nearbyColliders = new Collider2D[32];
     private ContactFilter2D contactFilter;
     private Vector2 separationOffset;
@@ -44,6 +44,12 @@ public class FishMovement : MonoBehaviour
         contactFilter.useTriggers = true;
         mainCamera = Camera.main;
 
+        ArenaBoundary arenaBoundary = FindAnyObjectByType<ArenaBoundary>();
+        if (arenaBoundary != null)
+        {
+            arenaBoundary.IgnoreFishCollider(fishCollider);
+        }
+
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -60,7 +66,14 @@ public class FishMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (fish.Category == FishCategory.SmallFish && Time.time >= nextThreatCheckTime)
+        if (UpdateCameraVisibility())
+        {
+            return;
+        }
+
+        if (hasEnteredCameraView
+            && fish.Category == FishCategory.SmallFish
+            && Time.time >= nextThreatCheckTime)
         {
             RefreshThreatResponse();
             nextThreatCheckTime = Time.time + threatCheckInterval;
@@ -83,11 +96,6 @@ public class FishMovement : MonoBehaviour
             ? fleeSpeed
             : hasMovementOverride ? overrideSpeed : fish.MoveSpeed;
 
-        if (TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
-        {
-            ConstrainToVisibleBounds(ref direction, speed, visibleBounds);
-        }
-
         rigidbody2D.linearVelocity = direction * speed;
         UpdateFacingDirection(direction);
     }
@@ -108,8 +116,26 @@ public class FishMovement : MonoBehaviour
         return true;
     }
 
+    public void SetInitialDirectionToward(Vector2 target)
+    {
+        Vector2 direction = target - rigidbody2D.position;
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = Vector2.right;
+        }
+
+        float angle = Random.Range(-15f, 15f);
+        moveDirection = (Quaternion.Euler(0f, 0f, angle) * direction.normalized).normalized;
+        nextDirectionChangeTime = Time.time + directionChangeInterval;
+    }
+
     public void SetMovementOverride(Vector2 direction, float speed)
     {
+        if (!hasEnteredCameraView)
+        {
+            return;
+        }
+
         if (direction.sqrMagnitude < 0.0001f || speed <= 0f)
         {
             ClearMovementOverride();
@@ -124,6 +150,38 @@ public class FishMovement : MonoBehaviour
     public void ClearMovementOverride()
     {
         hasMovementOverride = false;
+    }
+
+    private bool UpdateCameraVisibility()
+    {
+        if (despawnQueued || !TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
+        {
+            return despawnQueued;
+        }
+
+        Bounds fishBounds = spriteRenderer != null
+            ? spriteRenderer.bounds
+            : fishCollider.bounds;
+        bool intersectsCamera = fishBounds.max.x >= visibleBounds.min.x
+            && fishBounds.min.x <= visibleBounds.max.x
+            && fishBounds.max.y >= visibleBounds.min.y
+            && fishBounds.min.y <= visibleBounds.max.y;
+
+        if (intersectsCamera)
+        {
+            hasEnteredCameraView = true;
+            return false;
+        }
+
+        if (!hasEnteredCameraView)
+        {
+            return false;
+        }
+
+        despawnQueued = true;
+        rigidbody2D.linearVelocity = Vector2.zero;
+        Destroy(gameObject);
+        return true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -222,63 +280,6 @@ public class FishMovement : MonoBehaviour
             nearestDistanceSquared = distanceSquared;
             nearestPosition = threatPosition;
         }
-    }
-
-    private void ConstrainToVisibleBounds(
-        ref Vector2 direction,
-        float speed,
-        Bounds visibleBounds)
-    {
-        Vector2 padding = fishCollider != null
-            ? fishCollider.bounds.extents
-            : Vector2.zero;
-        if (spriteRenderer != null)
-        {
-            padding = Vector2.Max(padding, spriteRenderer.bounds.extents);
-        }
-
-        padding += Vector2.one * CameraEdgePadding;
-        Vector2 minimum = (Vector2)visibleBounds.min + padding;
-        Vector2 maximum = (Vector2)visibleBounds.max - padding;
-        if (minimum.x >= maximum.x || minimum.y >= maximum.y)
-        {
-            return;
-        }
-
-        Vector2 position = rigidbody2D.position;
-        Vector2 clampedPosition = new Vector2(
-            Mathf.Clamp(position.x, minimum.x, maximum.x),
-            Mathf.Clamp(position.y, minimum.y, maximum.y));
-        if ((clampedPosition - position).sqrMagnitude > 0.000001f)
-        {
-            rigidbody2D.position = clampedPosition;
-            position = clampedPosition;
-        }
-
-        float turnDistance = speed * Time.fixedDeltaTime + 0.02f;
-        if ((position.x <= minimum.x + turnDistance && direction.x < 0f)
-            || (position.x >= maximum.x - turnDistance && direction.x > 0f))
-        {
-            direction.x = 0f;
-        }
-
-        if ((position.y <= minimum.y + turnDistance && direction.y < 0f)
-            || (position.y >= maximum.y - turnDistance && direction.y > 0f))
-        {
-            direction.y = 0f;
-        }
-
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            direction = (Vector2)visibleBounds.center - position;
-        }
-
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            direction = Vector2.right;
-        }
-
-        direction.Normalize();
     }
 
     private void ReflectFromContacts(Collision2D collision, bool onEnter)

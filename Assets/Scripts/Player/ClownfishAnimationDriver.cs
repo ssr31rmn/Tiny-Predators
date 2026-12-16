@@ -42,7 +42,7 @@ public class ClownfishAnimationDriver : MonoBehaviour
 
     private void HandleFishConsumed(Fish fish)
     {
-        if (animator != null)
+        if (animator != null && animator.isActiveAndEnabled)
         {
             animator.Play(EatState, 0, 0f);
         }

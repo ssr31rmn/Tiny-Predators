@@ -145,8 +145,8 @@ Transform:
   m_GameObject: {fileID: 76787328}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5.5, z: 0}
-  m_LocalScale: {x: 18, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
+  m_LocalScale: {x: 41, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 185668601}
@@ -206,6 +206,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 185668601}
+  - component: {fileID: 185668602}
   m_Layer: 0
   m_Name: ArenaBounds
   m_TagString: Untagged
@@ -232,6 +233,18 @@ Transform:
   - {fileID: 674849750}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &185668602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185668600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf9123e71a4935246a5b37ee4518215a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaBoundary
 --- !u!1 &252277718
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,6 +256,7 @@ GameObject:
   - component: {fileID: 252277719}
   - component: {fileID: 252277720}
   - component: {fileID: 252277721}
+  - component: {fileID: 252277722}
   m_Layer: 0
   m_Name: ClownfishVisual
   m_TagString: Untagged
@@ -282,7 +296,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: ""
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -347,6 +361,57 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &252277722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252277718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b481db21977b4a8083dcb901e3739c2a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrowthSpriteAnimator
+  playerGrowth: {fileID: 0}
+  interactionDetector: {fileID: 0}
+  player: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}
+  framesPerSecond: 8
+  eatFrameDuration: 0.25
+  level2Frames:
+  - {fileID: 21300000, guid: 1c7032a3febc2b54eadafab5e435e605, type: 3}
+  - {fileID: 21300000, guid: aa7e574d6cb9bd246890ee3848da69d8, type: 3}
+  - {fileID: 21300000, guid: d3b39dd9f96d1334490fc9a603703bd3, type: 3}
+  - {fileID: 21300000, guid: 64a5d1a66ef95cf458962c1086f4cfed, type: 3}
+  - {fileID: 21300000, guid: 69c6eae672cd3d34ab580517e189c35b, type: 3}
+  - {fileID: 21300000, guid: 8b13aa9246d71fe41bffba5faf00f64c, type: 3}
+  - {fileID: 21300000, guid: 96c8677d65ad1874ab6e60dad58e801c, type: 3}
+  level3Frames:
+  - {fileID: 21300000, guid: bceb7e23a0b6ff9448e6b88e8f2da167, type: 3}
+  - {fileID: 21300000, guid: ab3d7b1688d79ff4e86bf3424d4cb2f2, type: 3}
+  - {fileID: 21300000, guid: 1b74d25d8f5931c4295f6342799c4b60, type: 3}
+  - {fileID: 21300000, guid: e2e2aac7b4cf7824dbaefc459aa22096, type: 3}
+  - {fileID: 21300000, guid: fb726501bee440b47a5e41926abd6dae, type: 3}
+  - {fileID: 21300000, guid: 92e760edc8d60f74ea16002373f01ff9, type: 3}
+  - {fileID: 21300000, guid: d908cf0c6d3142e47905b788e6876a90, type: 3}
+  level4Frames:
+  - {fileID: 21300000, guid: bf360c74923c2cc428a9b3f9e2cd59b5, type: 3}
+  - {fileID: 21300000, guid: 5a6ad8c2d13b5154bae1895d2034f7fb, type: 3}
+  - {fileID: 21300000, guid: 97e97fb655dea394ab6f3faa7093667c, type: 3}
+  - {fileID: 21300000, guid: 55b3ca37758780b4bbb3f4e2ba979a5a, type: 3}
+  - {fileID: 21300000, guid: c4dc6bf68f6bfeb4292b9984036aa28c, type: 3}
+  - {fileID: 21300000, guid: c77a2b6b4f5e9064a869a8a7963edeb3, type: 3}
+  - {fileID: 21300000, guid: 547327e6ef635f345a25193504487793, type: 3}
+  level5Frames:
+  - {fileID: 21300000, guid: f9fff3962286add468720a177ae526ae, type: 3}
+  - {fileID: 21300000, guid: df55b36ea68e65e44ae2d7ccc6baa300, type: 3}
+  - {fileID: 21300000, guid: 962a269d2eb356144b98a183e9be2dae, type: 3}
+  - {fileID: 21300000, guid: 96824ffb19c5bd84f8e31c5e90d6fcfd, type: 3}
+  - {fileID: 21300000, guid: c982cbbea89af304c8c1ccd2cea45e46, type: 3}
+  - {fileID: 21300000, guid: d550eea789cc93c4aa9b3b70de28e63f, type: 3}
+  - {fileID: 21300000, guid: dc2a2f83e356f5f40b3d80c830b2a3fa, type: 3}
 --- !u!1 &473616734
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,8 +438,8 @@ Transform:
   m_GameObject: {fileID: 473616734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -5.5, z: 0}
-  m_LocalScale: {x: 18, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -10, z: 0}
+  m_LocalScale: {x: 41, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 185668601}
@@ -467,19 +532,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1bfa09a5e0384fb1b89fb1ad7fb5372e, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
   smallFishPrefab: {fileID: 9068556522060888196, guid: 1ff855d8d4a1fd04798d0623fc4e90b5, type: 3}
+  damselFishPrefab: {fileID: 5213203032354663964, guid: 606d00d1ca3bdf74093c1b6cec7e3245, type: 3}
   mediumFishPrefab: {fileID: 8949585375171233908, guid: f5cfaf46f8e6c314f9d838fa318fba40, type: 3}
+  pufferFishPrefab: {fileID: 30681450199656552, guid: 988e2f54f1c64cc47b00b08c18e87274, type: 3}
   predatorPrefab: {fileID: 3802860303599339290, guid: 3c4721692fd4ea342a1ff6f8bf6ed913, type: 3}
-  smallFishWeight: 65
-  mediumFishWeight: 25
-  predatorWeight: 10
+  killerWhalePrefab: {fileID: 5187572602319249552, guid: 78ea6ed8e72dc7444a024c1b43d9b40f, type: 3}
+  tier1SpawnWeight: 27
+  tier2SpawnWeight: 23
+  tier3SpawnWeight: 19
+  tier4SpawnWeight: 15
+  tier5SpawnWeight: 10
+  tier6SpawnWeight: 6
   initialFishCount: 8
   maximumFishCount: 16
   spawnInterval: 2
-  spawnAreaMinimum: {x: -8, y: -4.5}
-  spawnAreaMaximum: {x: 8, y: 4.5}
+  spawnDistanceOutsideCamera: 1.25
   minimumDistanceFromPlayer: 2
   minimumSeparationRadius: 0.8
   placementAttempts: 20
@@ -495,6 +565,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -620,6 +691,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3728ce791af4bb6a5a9488728a6325d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow2D
+  target: {fileID: 1879350869}
+  worldBounds: {fileID: 1558310666}
+  smoothTime: 0.18
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -754,8 +840,8 @@ Transform:
   m_GameObject: {fileID: 674849749}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.4, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 12, z: 1}
+  m_LocalPosition: {x: 20, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 21, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 185668601}
@@ -854,7 +940,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00f0bea0ac80478c9b8accd60974d193, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   initialState: 0
   playerHealth: {fileID: 1301774649}
@@ -868,7 +954,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88bb388266ff4fbba2d0a2ffb97d7345, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveModeController
 --- !u!114 &815971744
 MonoBehaviour:
@@ -880,7 +966,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e5a0b7f36f447e1a694b17d2da50c6a, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndlessModeController
 --- !u!114 &815971745
 MonoBehaviour:
@@ -892,7 +978,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f61be4b62e84b9a966a93bca9a68f71, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayHUD
 --- !u!114 &815971746
 MonoBehaviour:
@@ -904,7 +990,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6eb3dd5125474fda9d22ea7ba216af7f, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
 --- !u!114 &815971747
 MonoBehaviour:
@@ -916,7 +1002,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49c2ad205a92475eabce9ac3857df2b1, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameEndScreen
 --- !u!114 &815971748
 MonoBehaviour:
@@ -928,7 +1014,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a1b2c3d4e5f64789a0b1c2d3e4f5a603, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayAudioFeedback
   gameManager: {fileID: 815971742}
   interactionDetector: {fileID: 0}
@@ -944,7 +1030,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93d2e2f50d3a4f23acb6e5c7d91f4028, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &1369036219
 GameObject:
@@ -972,8 +1058,8 @@ Transform:
   m_GameObject: {fileID: 1369036219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.4, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 12, z: 1}
+  m_LocalPosition: {x: -20, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 21, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 185668601}
@@ -1052,7 +1138,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 10}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
+  m_LocalScale: {x: 2.840909, y: 2.840909, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1106,7 +1192,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 05ac08f1d9cb40344bd1da90fa9660e9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c60bf54b661ab7547ae86b0eb74bb999, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1129,9 +1215,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b2c3d4e5f64789a0b1c2d3e4f5a602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnderwaterAmbience
-  bubbleCount: 18
-  areaMinimum: {x: -8.5, y: -5.2}
-  areaMaximum: {x: 8.5, y: 5.2}
+  bubbleCount: 108
+  areaMinimum: {x: -19.5, y: -9.5}
+  areaMaximum: {x: 19.5, y: 9.5}
   minRiseSpeed: 0.4
   maxRiseSpeed: 1.1
   minBubbleScale: 0.08
@@ -1158,7 +1244,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 956130e7411204d42937735f4c2f50c5, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClownfishAnimationDriver
   animator: {fileID: 252277720}
 --- !u!1001 &4019288770378772156
@@ -1175,7 +1261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 432479304983620071, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
       propertyPath: visualRoot
-      value: ""
+      value: 
       objectReference: {fileID: 252277719}
     - target: {fileID: 2530425107346226091, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1216,6 +1302,10 @@ PrefabInstance:
     - target: {fileID: 2530425107346226091, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299193618724112919, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7672292416717120991, guid: aa5267cca50a6d94aa0c7e5a351d3fbb, type: 3}
       propertyPath: m_Name

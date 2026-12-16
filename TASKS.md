@@ -519,10 +519,11 @@ dapat dikonfigurasi dan diuji.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-009
--   **Status:** Done
--   **Catatan:** Nilai `sizeLevel`, `scoreValue`, `moveSpeed`, dan skala visual pada prefab adalah baseline sementara untuk pengujian, bukan balancing final.
+-   **Status:** Review
+-   **Catatan:** Enam prefab spesies kini dikelompokkan dalam kategori Small Fish (tier 1--2), Medium Fish (tier 3--4), dan Predator (tier 5--6). Skala visual dikalibrasi mengikuti pertumbuhan Player (+18% dari ukuran dasar per `sizeLevel`) agar ukuran tampil berurutan; angka tetap baseline untuk balancing. Verifikasi collider dan aturan makan tiap tier di Play Mode sebelum menandai Done.
 
-**Tujuan:** Menyediakan prefab untuk tiga kategori ikan non-player.
+**Tujuan:** Menyediakan prefab enam tier spesies ikan non-player dalam
+tiga kategori perilaku.
 
 **Panduan implementasi:** 1. Buat GameObject untuk Small Fish. 2.
 Tambahkan SpriteRenderer, Rigidbody2D, Collider2D, dan komponen Fish. 3.
@@ -541,11 +542,12 @@ Predator. Nilai Player ditentukan dalam skala yang sama.
 Periksa komponen dan nilai Inspector. - Pastikan tidak ada prefab yang
 kehilangan referensi.
 
-**Acceptance criteria:** - Tiga prefab ikan tersedia. - Data ukuran
-gameplay berbeda sesuai hierarki. - Setiap prefab memiliki komponen
-dasar yang diperlukan.
+**Acceptance criteria:** - Enam prefab spesies tersedia. - Data ukuran
+gameplay meningkat berurutan dari tier 1 hingga tier 6. - Setiap prefab
+memiliki komponen dasar dan perilaku kategori yang sesuai.
 
-**Output:** Prefab Small Fish, Medium Fish, dan Predator.
+**Output:** Prefab Sarden, Damsel, Kepe-kepe, Buntal, Tuna, dan Killer
+whale.
 
 ### TP-011 --- Implementasi konfigurasi ukuran dan aturan kategori ikan
 
@@ -583,8 +585,8 @@ bergantung pada skala visual.
 -   **Estimasi:** 2--4 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-010
--   **Status:** Done
--   **Catatan:** `FishMovement` menggunakan Rigidbody2D, arah acak berkala, pembalikan visual, dan pantulan dari collider arena. Komponen ini terpasang pada ketiga prefab ikan.
+-   **Status:** Review
+-   **Catatan:** `FishMovement` menggunakan Rigidbody2D, arah acak berkala, pembalikan visual, dan transit melewati batas kamera. Ikan masuk dari tepi dan dibersihkan setelah sepenuhnya keluar; collider batas tetap mengurung Player. Play Mode untuk perilaku masuk/keluar layar perlu diverifikasi.
 
 **Tujuan:** Membuat ikan dapat bergerak tanpa input pemain.
 
@@ -891,10 +893,11 @@ aturan ukuran.
 -   **Estimasi:** 3--4 jam
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-010, TP-008, TP-018
--   **Status:** Done
--   **Catatan:** Baseline prototipe: 8 ikan awal, batas 16, interval 2.5 detik, dan bobot Small/Medium/Predator 60/30/10. Uji Play Mode mengonfirmasi ikan awal dan spawn berkala dari prefab yang dikonfigurasi; batas jumlah serta area spawn dijaga oleh guard jumlah dan pemeriksaan collider. Nilai spawn perlu diuji dan disepakati tim.
+-   **Status:** Review
+-   **Catatan:** Spawner kini memilih langsung keenam tier dengan bobot 27/23/19/15/10/6. Ikan muncul sepenuhnya di luar viewport pada sisi acak dan diarahkan masuk; setelah pernah terlihat, ikan hanya dibersihkan setelah seluruh sprite melewati tepi layar. Baseline scene: 8 ikan awal, batas 16, interval 2 detik. Play Mode perlu diverifikasi setelah perubahan.
 
-**Tujuan:** Menghasilkan ikan secara otomatis di dalam arena.
+**Tujuan:** Menghasilkan ikan dari luar viewport agar masuk dan berenang
+melintasi arena secara alami.
 
 **Panduan implementasi:** 1. Buat `FishSpawner.cs`. 2. Siapkan referensi
 prefab ikan yang dapat di-spawn. 3. Tentukan area spawn yang berada di
@@ -905,17 +908,18 @@ posisi. 7. Pastikan jumlah ikan tidak terus bertambah tanpa batas. 8.
 Jika waktu memungkinkan, pisahkan konfigurasi spawn dari script melalui
 data/field Inspector.
 
-**Panduan Inspector:** - Hubungkan prefab Small Fish, Medium Fish, dan
-Predator. - Atur batas jumlah ikan, interval, dan area spawn. - Pastikan
-referensi prefab tidak kosong.
+**Panduan Inspector:** - Hubungkan keenam prefab tier pada tiga
+kelompok perilaku. - Atur batas jumlah ikan, interval, dan area spawn. -
+Pastikan semua referensi prefab tidak kosong.
 
 **Pengujian manual:** - Jalankan Play Mode. - Amati ikan muncul secara
 berkala. - Pastikan jumlah ikan tidak melewati batas. - Pastikan spawn
 terjadi di area yang valid.
 
-**Acceptance criteria:** - Ikan muncul otomatis. - Jenis ikan yang
-di-spawn sesuai konfigurasi. - Jumlah ikan dibatasi. - Spawn tidak
-terjadi di luar arena.
+**Acceptance criteria:** - Ikan spawn sepenuhnya di luar viewport pada
+salah satu tepi dan berenang masuk. - Bobot masing-masing tier sesuai
+konfigurasi. - Jumlah ikan dibatasi. - Ikan yang sudah masuk hanya
+dihapus setelah seluruh sprite keluar dari viewport.
 
 **Output:** Sistem Fish Spawner.
 
@@ -1149,26 +1153,31 @@ akhir ditampilkan dengan benar. - Tombol navigasi bekerja.
 -   **Peran yang disarankan:** AI & World
 -   **Dependensi:** TP-008
 -   **Status:** Review
--   **Catatan:** `SampleScene.unity` memiliki `ArenaBounds` (4 dinding `BoxCollider2D`), `UnderwaterBackground` (`sortingOrder = -100`, skala diperbarui ke `1.25` agar menutup penuh kamera ortografis ukuran 5), dan `UnderwaterAmbience` (gelembung dekoratif non-kolisi di `sortingOrder = -50`). `PlayerController` diperbarui memakai `Rigidbody2D.MovePosition` di `FixedUpdate()` agar tabrakan dengan batas arena stabil. Menunggu verifikasi Play Mode di Unity Editor.
+-   **Catatan:** `SampleScene.unity` memiliki `ArenaBounds` (4 dinding `BoxCollider2D`) dan `CameraFollow2D` pada Main Camera. Kamera mengikuti Player pada sumbu X/Y dan membatasi pandangan ke bounds `UnderwaterBackground`; background diperbesar dengan rasio tetap menjadi sekitar 40 x 20 unit, dan dinding arena diselaraskan ke tepinya. `Rigidbody2D` Player memakai interpolasi agar gerak kamera halus; ambience diperluas ke seluruh map. Probe Play Mode mengonfirmasi kamera mengikuti target di dalam map dan berhenti di batas, tanpa error runtime. Uji input WASD dan tabrakan dinding secara manual masih perlu dilakukan.
 
 **Tujuan:** Membuat satu arena bawah laut yang menjadi area permainan.
 
 **Panduan implementasi:** 1. Buat background arena. 2. Tambahkan elemen
 dekoratif yang tidak mengganggu gameplay. 3. Buat dinding/batas arena
 menggunakan Collider2D. 4. Pastikan batas arena cukup luas untuk
-pergerakan ikan. 5. Atur sorting layer agar Player dan ikan terlihat di
-atas background. 6. Pastikan titik spawn berada di dalam area. 7.
-Gunakan aset placeholder jika aset final belum tersedia.
+pergerakan ikan. 5. Atur kamera agar mengikuti Player secara horizontal
+dan vertikal serta berhenti di tepi map. 6. Atur sorting layer agar
+Player dan ikan terlihat di atas background. 7. Pastikan titik spawn
+berada di dalam area. 8. Gunakan aset placeholder jika aset final belum
+tersedia.
 
 **Panduan Inspector:** - SpriteRenderer: Sorting Layer dan Order in
-Layer. - Collider2D: posisi dan ukuran dinding. - Kamera: pastikan
-seluruh area permainan terlihat.
+Layer, serta tetapkan renderer background sebagai bounds kamera. -
+Collider2D: posisi dan ukuran dinding. - Kamera: pasang `CameraFollow2D`,
+atur target Player, dan pastikan batas map tidak keluar dari background.
 
-**Pengujian manual:** - Jalankan Play Mode. - Periksa seluruh sisi
-arena. - Pastikan Player dan ikan tidak keluar area. - Pastikan
-background tidak menutupi objek gameplay.
+**Pengujian manual:** - Jalankan Play Mode. - Gerakkan Player ke empat
+arah dan pastikan kamera mengikutinya pada kedua sumbu. - Periksa seluruh
+sisi arena dan pastikan kamera berhenti di tepi map. - Pastikan Player
+tertahan dinding dan background tidak menutupi objek gameplay.
 
-**Acceptance criteria:** - Satu arena dapat dimainkan. - Batas arena
+**Acceptance criteria:** - Satu arena dapat dimainkan. - Kamera
+multidirectional mengikuti Player dan berhenti di tepi map. - Batas arena
 berfungsi. - Objek gameplay terlihat jelas.
 
 **Output:** Arena gameplay.
@@ -1180,7 +1189,7 @@ berfungsi. - Objek gameplay terlihat jelas.
 -   **Peran yang disarankan:** UI & Integration / AI & World
 -   **Dependensi:** TP-005, TP-010, TP-029
 -   **Status:** Review
--   **Catatan:** Sprite ikan konsisten terpasang pada `Player.prefab` (`fish_red_outline`), `SmallFish.prefab` (`fish_blue_outline`), `MediumFish.prefab` (`fish_orange_outline`), dan `Predator.prefab` (`fish_grey_long_a_outline`). Ditambahkan `FishSwimAnimation` pada keempat prefab untuk animasi berenang prosedural ringan serta `PlayerGrowth` kini memperbarui skala visual sesuai `sizeLevel` tanpa mengubah aturan gameplay. Sumber aset dicatat di `ASSET_CREDITS.md`. Menunggu verifikasi Play Mode di Unity Editor.
+-   **Catatan:** Background `Undersea_Background.jpeg` sudah dipasang pada `UnderwaterBackground`. Enam sheet ikan dipotong menjadi 42 frame transparan; keenam prefab tier memakai `FishSpriteFrameAnimator` (8 fps) dan terhubung ke `FishSpawner`. Smoke test menampilkan background, delapan ikan, dan animasi tanpa error Console. Verifikasi penuh visual/collider dan gameplay tiap tier masih menunggu.
 
 **Tujuan:** Mengganti placeholder dengan aset visual yang sesuai
 identitas game.
@@ -1282,9 +1291,10 @@ Aturan ukuran tetap benar setelah Player tumbuh.
 **Skenario uji minimum:** 1. Small Fish wander. 2. Small Fish flee dari
 ancaman. 3. Medium Fish mengejar target lebih kecil. 4. Predator
 mengejar Player dalam radius. 5. Predator berhenti mengejar saat Player
-keluar radius. 6. Fish Spawner menghasilkan ikan. 7. Jumlah ikan tidak
-melewati batas maksimum. 8. Ikan tidak muncul di luar arena atau di
-dalam dinding.
+keluar radius. 6. Fish Spawner menghasilkan ikan dari luar viewport. 7.
+Jumlah ikan tidak melewati batas maksimum. 8. Ikan masuk melalui tepi,
+menembus collider batas arena, lalu hanya menghilang setelah seluruh
+sprite keluar layar; Player tetap tertahan oleh batas arena.
 
 **Acceptance criteria:** - Perilaku AI sesuai jenis ikan. - Spawner
 tidak menghasilkan jumlah objek tanpa batas. - Tidak ada error runtime

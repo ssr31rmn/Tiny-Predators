@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6101000000000000003}
   - component: {fileID: 6101000000000000005}
   - component: {fileID: 6101000000000000008}
+  - component: {fileID: 4295353837025882153}
   m_Layer: 0
   m_Name: Predator
   m_TagString: Untagged
@@ -33,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
+  m_LocalScale: {x: 1.861, y: 1.861, z: 1.861}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -114,12 +115,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 66455168974028059, guid: 6f3db5b6836de724aa6e01bffe168fda, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1bee2fcded7d75142ba842ffb9a5689d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.52, y: 0.27}
+  m_Size: {x: 0.7575, y: 0.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -175,7 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
   category: 2
-  sizeLevel: 3
+  sizeLevel: 4
   scoreValue: 50
   moveSpeed: 2.5
 --- !u!114 &6101000000000000003
@@ -191,6 +192,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishMovement
   directionChangeInterval: 2.5
+  fleeDetectionRadius: 3.5
+  fleeSpeed: 2.5
+  threatCheckInterval: 0.25
+  enableSeparation: 0
+  separationRadius: 1.2
+  separationStrength: 0.6
   spriteRenderer: {fileID: 2807145159888869422}
 --- !u!114 &6101000000000000005
 MonoBehaviour:
@@ -202,7 +209,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7f6824bc1ce4e38b0b65c51ac89d0a4, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PredatorAI
   detectionRadius: 3.5
   chaseSpeed: 3
@@ -224,3 +231,25 @@ MonoBehaviour:
   swimAmplitudeDegrees: 4.5
   swimFrequency: 6
   movingSpeedThreshold: 0.15
+--- !u!114 &4295353837025882153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802860303599339290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 298da17a51043184f8967737bdbb7880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishSpriteFrameAnimator
+  spriteRenderer: {fileID: 2807145159888869422}
+  frames:
+  - {fileID: 21300000, guid: 1bee2fcded7d75142ba842ffb9a5689d, type: 3}
+  - {fileID: 21300000, guid: c033da9462387b048ba3b9ebaa3948d5, type: 3}
+  - {fileID: 21300000, guid: 63dc57941a3c9fe49a97ea37fd2afc3e, type: 3}
+  - {fileID: 21300000, guid: 005b0add4a4aecc42ac21f1e2d18108b, type: 3}
+  - {fileID: 21300000, guid: 6404dfebf94cc3546a032b6439b008f0, type: 3}
+  - {fileID: 21300000, guid: f4845157a395bb04a94e2575a7066185, type: 3}
+  - {fileID: 21300000, guid: fc5f9855557bc6647a2ac0d110768108, type: 3}
+  framesPerSecond: 8

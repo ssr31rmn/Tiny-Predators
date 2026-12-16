@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6009666144210078235}
   - component: {fileID: 6101000000000000001}
   - component: {fileID: 6101000000000000006}
+  - component: {fileID: 5666200564255503640}
   m_Layer: 0
   m_Name: SmallFish
   m_TagString: Untagged
@@ -32,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
+  m_LocalScale: {x: 0.981, y: 0.981, z: 0.981}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -113,12 +114,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4004236341550934336, guid: f1d493f961a4d524da66e39eb5be9f51, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdc0cf4a3605670419ad3de6f880f2b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.64, y: 0.38}
+  m_Size: {x: 0.765, y: 0.425}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -213,3 +214,25 @@ MonoBehaviour:
   swimAmplitudeDegrees: 5.5
   swimFrequency: 7
   movingSpeedThreshold: 0.15
+--- !u!114 &5666200564255503640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9068556522060888196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 298da17a51043184f8967737bdbb7880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishSpriteFrameAnimator
+  spriteRenderer: {fileID: 15775829361053532}
+  frames:
+  - {fileID: 21300000, guid: fdc0cf4a3605670419ad3de6f880f2b8, type: 3}
+  - {fileID: 21300000, guid: 752f196dfd7c78f479d41523ad064d3f, type: 3}
+  - {fileID: 21300000, guid: 0e435ee3c27b2ed408b76684a74a5613, type: 3}
+  - {fileID: 21300000, guid: ba9a84947ad992d42b7a09d41be4f5f0, type: 3}
+  - {fileID: 21300000, guid: 1c38e3376aad0814b82fe110305e7141, type: 3}
+  - {fileID: 21300000, guid: e4bad3526b348324daf6d800538a27f1, type: 3}
+  - {fileID: 21300000, guid: 00acbcdab5baa69498de6a4849eb6539, type: 3}
+  framesPerSecond: 8

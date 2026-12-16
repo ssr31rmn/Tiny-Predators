@@ -166,9 +166,10 @@ Pemain harus dapat mengendalikan ikan menggunakan tombol WASD.
 
 Kriteria penerimaan: - W menggerakkan pemain ke atas. - A menggerakkan
 pemain ke kiri. - S menggerakkan pemain ke bawah. - D menggerakkan
-pemain ke kanan. - Gerakan tetap konsisten pada variasi frame rate. -
-Pemain tidak dapat bergerak ketika permainan sedang Pause atau telah
-berakhir.
+pemain ke kanan. - Kamera mengikuti pemain pada sumbu horizontal dan
+vertikal, lalu berhenti di batas map. - Gerakan tetap konsisten pada
+variasi frame rate. - Pemain tidak dapat bergerak ketika permainan
+sedang Pause atau telah berakhir.
 
 ### FR-04 --- Karakter dan Jenis Ikan
 
@@ -180,8 +181,23 @@ menjadi mangsa awal pemain. - Medium Fish: ikan berukuran menengah yang
 memiliki interaksi dengan ikan lebih kecil. - Predator: ikan besar yang
 menjadi ancaman bagi pemain.
 
+Kategori ikan non-player masing-masing mencakup dua tier:
+
+| Tier | Spesies | Kategori perilaku | `sizeLevel` |
+|---|---|---|---:|
+| 1 | Sarden | Small Fish | 0 |
+| 2 | Damsel | Small Fish | 1 |
+| 3 | Kepe-kepe | Medium Fish | 2 |
+| 4 | Buntal | Medium Fish | 3 |
+| 5 | Tuna | Predator | 4 |
+| 6 | Killer whale (orca) | Predator | 5 |
+
+Nilai `sizeLevel` adalah tier dikurangi satu; aturan memangsa tetap
+membandingkan nilai gameplay, bukan ukuran sprite. Player maksimum berada
+di level 5, sehingga Killer whale tetap menjadi predator puncak.
+
 Kriteria penerimaan: - Setiap kategori memiliki identitas visual yang
-dapat dibedakan. - Setiap ikan memiliki nilai ukuran gameplay yang
+dapat dibedakan. - Setiap tier memiliki nilai ukuran gameplay yang
 digunakan dalam aturan interaksi. - Ukuran gameplay tidak hanya
 ditentukan berdasarkan besar-kecil tampilan sprite.
 
@@ -242,10 +258,11 @@ memungkinkan. - Medium Fish dapat bergerak menjelajahi area dan mengejar
 ikan yang lebih kecil. - Predator bergerak menjelajahi atau berpatroli
 dan mengejar pemain ketika pemain berada dalam jangkauan deteksi.
 
-Kriteria penerimaan: - Ikan bergerak tanpa input pemain. - Perilaku AI
-tidak menyebabkan ikan keluar arena secara permanen. - Predator dapat
-mendekati dan memangsa pemain sesuai aturan ukuran. - AI tetap berjalan
-secara wajar setelah permainan dimulai kembali.
+Kriteria penerimaan: - Ikan bergerak tanpa input pemain. - Ikan non-player
+dapat bergerak melewati tepi viewport dan dibersihkan setelah seluruh
+sprite keluar layar. - Predator dapat mendekati dan memangsa pemain sesuai
+aturan ukuran. - AI tetap berjalan secara wajar setelah permainan dimulai
+kembali.
 
 Catatan: implementasi AI dapat menggunakan Finite State Machine (FSM)
 sederhana. Perilaku tambahan seperti Boids bukan kebutuhan wajib.
@@ -254,16 +271,18 @@ sederhana. Perilaku tambahan seperti Boids bukan kebutuhan wajib.
 
 **Prioritas:** Should
 
-Game sebaiknya dapat menghadirkan ikan ke arena agar permainan tidak
-cepat kosong.
+Game sebaiknya menghadirkan ikan melalui tepi viewport agar ikan berenang
+masuk ke arena, serta menjaga populasi permainan tetap memadai.
 
-Kriteria penerimaan: - Ikan dapat muncul pada posisi yang masih berada
-di dalam arena. - Jumlah ikan dijaga dalam batas yang wajar. - Spawn
-tidak menempatkan ikan secara langsung di luar area permainan. - Sistem
-spawn tidak membuat jumlah objek bertambah tanpa kendali.
+Kriteria penerimaan: - Ikan baru muncul sepenuhnya di luar viewport pada
+sisi acak dan bergerak masuk ke arena. - Jumlah ikan dijaga dalam batas
+yang wajar. - Ikan yang sudah masuk hanya dibersihkan setelah seluruh
+sprite keluar dari viewport. - Sistem spawn tidak membuat jumlah objek
+bertambah tanpa kendali.
 
 Jika sistem spawn dinamis terlalu berisiko terhadap jadwal, jumlah ikan
-dapat disediakan sejak awal sesi sebagai penyederhanaan.
+dapat disediakan sejak awal sesi sebagai penyederhanaan, tetapi kemunculan
+tetap harus dilakukan dari luar viewport.
 
 ### FR-10 --- Objective Mode
 
@@ -423,7 +442,9 @@ dan UI tidak berjalan pada kondisi yang salah.
 
 ### 7.3 Lingkungan Arena
 
-Versi awal menggunakan satu arena bawah laut. Elemen visual dapat
+Versi awal menggunakan satu map bawah laut terbatas dengan kamera yang
+mengikuti pemain secara horizontal dan vertikal. Batas kamera dan dinding
+arena harus menjaga pemain tetap di dalam map. Elemen visual dapat
 meliputi gradasi warna biru, karang, tumbuhan laut, batu, dan gelembung.
 Elemen dekoratif tidak boleh menghalangi keterbacaan ikan atau
 mengganggu kontrol pemain.
@@ -553,8 +574,9 @@ menetapkannya sebelum tahap balancing dan finalisasi:
     pemain.
 7.  **Spawn:** jumlah awal ikan, batas maksimum, dan aturan kemunculan
     ikan baru.
-8.  **Batas arena:** apakah pemain dan ikan dibatasi oleh dinding arena
-    atau menggunakan mekanisme keluar-masuk dari sisi layar.
+8.  **Batas arena:** Player tetap dibatasi collider arena; ikan non-player
+    masuk dari tepi viewport dan dapat keluar dengan berenang melewati
+    layar.
 9.  **Resolusi dan rasio layar:** resolusi target build dan dukungan
     perubahan ukuran jendela.
 10. **Audio:** jenis musik dan efek suara yang akan dimasukkan jika

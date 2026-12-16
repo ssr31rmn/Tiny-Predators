@@ -5,16 +5,21 @@ using UnityEngine;
 public class FishSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject smallFishPrefab;
+    [SerializeField] private GameObject damselFishPrefab;
     [SerializeField] private GameObject mediumFishPrefab;
+    [SerializeField] private GameObject pufferFishPrefab;
     [SerializeField] private GameObject predatorPrefab;
-    [SerializeField, Min(0)] private int smallFishWeight = 60;
-    [SerializeField, Min(0)] private int mediumFishWeight = 30;
-    [SerializeField, Min(0)] private int predatorWeight = 10;
+    [SerializeField] private GameObject killerWhalePrefab;
+    [SerializeField, Range(0, 100)] private int tier1SpawnWeight = 27;
+    [SerializeField, Range(0, 100)] private int tier2SpawnWeight = 23;
+    [SerializeField, Range(0, 100)] private int tier3SpawnWeight = 19;
+    [SerializeField, Range(0, 100)] private int tier4SpawnWeight = 15;
+    [SerializeField, Range(0, 100)] private int tier5SpawnWeight = 10;
+    [SerializeField, Range(0, 100)] private int tier6SpawnWeight = 6;
     [SerializeField, Min(0)] private int initialFishCount = 8;
     [SerializeField, Min(0)] private int maximumFishCount = 16;
     [SerializeField, Min(0.1f)] private float spawnInterval = 2.5f;
-    [SerializeField] private Vector2 spawnAreaMinimum = new Vector2(-8f, -4.5f);
-    [SerializeField] private Vector2 spawnAreaMaximum = new Vector2(8f, 4.5f);
+    [SerializeField, Min(0.1f)] private float spawnDistanceOutsideCamera = 1.25f;
     [SerializeField, Min(0f)] private float minimumDistanceFromPlayer = 2f;
     [SerializeField, Min(0f)] private float minimumSeparationRadius = 0.8f;
     [SerializeField, Min(1)] private int placementAttempts = 20;
@@ -64,18 +69,38 @@ public class FishSpawner : MonoBehaviour
 
     private bool ValidateConfiguration()
     {
-        if (smallFishPrefab == null || mediumFishPrefab == null || predatorPrefab == null)
+        if (smallFishPrefab == null
+            || damselFishPrefab == null
+            || mediumFishPrefab == null
+            || pufferFishPrefab == null
+            || predatorPrefab == null
+            || killerWhalePrefab == null)
         {
-            Debug.LogError("FishSpawner requires Small Fish, Medium Fish, and Predator prefabs.", this);
+            Debug.LogError("FishSpawner requires prefabs for all six fish tiers.", this);
             return false;
         }
 
-        if (smallFishPrefab.GetComponent<Fish>() == null
-            || mediumFishPrefab.GetComponent<Fish>() == null
-            || predatorPrefab.GetComponent<Fish>() == null)
+        GameObject[] prefabs =
         {
-            Debug.LogError("Every FishSpawner prefab must have a Fish component on its root.", this);
-            return false;
+            smallFishPrefab,
+            damselFishPrefab,
+            mediumFishPrefab,
+            pufferFishPrefab,
+            predatorPrefab,
+            killerWhalePrefab
+        };
+        foreach (GameObject prefab in prefabs)
+        {
+            SpriteRenderer spriteRenderer = prefab.GetComponent<SpriteRenderer>();
+            if (prefab.GetComponent<Fish>() == null
+                || prefab.GetComponent<FishMovement>() == null
+                || prefab.GetComponent<Collider2D>() == null
+                || spriteRenderer == null
+                || spriteRenderer.sprite == null)
+            {
+                Debug.LogError($"FishSpawner prefab '{prefab.name}' requires Fish, FishMovement, Collider2D, and a SpriteRenderer with a sprite on its root.", this);
+                return false;
+            }
         }
 
         if (mainCamera == null || !mainCamera.orthographic)
@@ -84,20 +109,19 @@ public class FishSpawner : MonoBehaviour
             return false;
         }
 
-        if (spawnAreaMinimum.x >= spawnAreaMaximum.x
-            || spawnAreaMinimum.y >= spawnAreaMaximum.y)
+        if (FindAnyObjectByType<ArenaBoundary>() == null)
         {
-            Debug.LogError("FishSpawner spawn area minimum must be below its maximum.", this);
+            Debug.LogError("FishSpawner requires an ArenaBoundary component on the arena wall parent.", this);
             return false;
         }
 
-        if (!TryGetVisibleSpawnArea(out _, out _))
+        if (spawnDistanceOutsideCamera <= 0f || placementAttempts < 1)
         {
-            Debug.LogError("FishSpawner's configured area does not overlap the visible camera area.", this);
+            Debug.LogError("FishSpawner needs a positive off-screen spawn distance and at least one placement attempt.", this);
             return false;
         }
 
-        if (smallFishWeight + mediumFishWeight + predatorWeight <= 0)
+        if (GetTotalSpawnWeight() <= 0)
         {
             Debug.LogError("FishSpawner needs at least one positive fish spawn weight.", this);
             return false;
@@ -131,21 +155,23 @@ public class FishSpawner : MonoBehaviour
         }
 
         GameObject prefab = ChooseFishPrefab();
-        if (!TryFindSpawnPosition(out Vector2 position))
+        if (!TryFindSpawnPosition(prefab, out Vector2 position, out Vector2 target))
         {
-            Debug.LogWarning("FishSpawner could not find a clear spawn position in the configured area.", this);
+            Debug.LogWarning("FishSpawner could not find a clear off-screen spawn position.", this);
             return false;
         }
 
         GameObject spawnedObject = Instantiate(prefab, position, Quaternion.identity);
         Fish spawnedFishComponent = spawnedObject.GetComponent<Fish>();
-        if (spawnedFishComponent == null)
+        FishMovement movement = spawnedObject.GetComponent<FishMovement>();
+        if (spawnedFishComponent == null || movement == null)
         {
             Destroy(spawnedObject);
-            Debug.LogError("Spawned fish prefab lost its Fish component.", this);
+            Debug.LogError("Spawned fish prefab is missing Fish or FishMovement.", this);
             return false;
         }
 
+        movement.SetInitialDirectionToward(target);
         spawnedFish.Add(spawnedFishComponent);
         Physics2D.SyncTransforms();
         return true;
@@ -153,76 +179,167 @@ public class FishSpawner : MonoBehaviour
 
     private GameObject ChooseFishPrefab()
     {
-        int totalWeight = smallFishWeight + mediumFishWeight + predatorWeight;
-        int selection = Random.Range(0, totalWeight);
-
-        if (selection < smallFishWeight)
+        int selection = Random.Range(0, GetTotalSpawnWeight());
+        if (selection < tier1SpawnWeight)
         {
             return smallFishPrefab;
         }
 
-        selection -= smallFishWeight;
-        if (selection < mediumFishWeight)
+        selection -= tier1SpawnWeight;
+        if (selection < tier2SpawnWeight)
+        {
+            return damselFishPrefab;
+        }
+
+        selection -= tier2SpawnWeight;
+        if (selection < tier3SpawnWeight)
         {
             return mediumFishPrefab;
         }
 
-        return predatorPrefab;
+        selection -= tier3SpawnWeight;
+        if (selection < tier4SpawnWeight)
+        {
+            return pufferFishPrefab;
+        }
+
+        selection -= tier4SpawnWeight;
+        if (selection < tier5SpawnWeight)
+        {
+            return predatorPrefab;
+        }
+
+        return killerWhalePrefab;
     }
 
-    private bool TryFindSpawnPosition(out Vector2 position)
+    private bool TryFindSpawnPosition(GameObject prefab, out Vector2 position, out Vector2 target)
     {
-        if (!TryGetVisibleSpawnArea(out Vector2 spawnMinimum, out Vector2 spawnMaximum))
+        position = Vector2.zero;
+        target = Vector2.zero;
+        if (!FishMovement.TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
         {
-            position = Vector2.zero;
             return false;
         }
 
+        Vector2 fishExtents = GetPrefabHalfExtents(prefab);
+        float targetRangeX = visibleBounds.extents.x * 0.5f;
+        float targetRangeY = visibleBounds.extents.y * 0.5f;
+        if (targetRangeX <= fishExtents.x || targetRangeY <= fishExtents.y)
+        {
+            return false;
+        }
+
+        float overlapRadius = minimumSeparationRadius + fishExtents.magnitude;
+        float playerDistance = minimumDistanceFromPlayer + fishExtents.magnitude;
         Physics2D.SyncTransforms();
 
         for (int attempt = 0; attempt < placementAttempts; attempt++)
         {
-            position = new Vector2(
-                Random.Range(spawnMinimum.x, spawnMaximum.x),
-                Random.Range(spawnMinimum.y, spawnMaximum.y));
+            int edge = Random.Range(0, 4);
+            float targetX = Random.Range(
+                visibleBounds.center.x - targetRangeX,
+                visibleBounds.center.x + targetRangeX);
+            float targetY = Random.Range(
+                visibleBounds.center.y - targetRangeY,
+                visibleBounds.center.y + targetRangeY);
+            target = new Vector2(targetX, targetY);
+
+            switch (edge)
+            {
+                case 0:
+                    position = new Vector2(
+                        visibleBounds.min.x - fishExtents.x - spawnDistanceOutsideCamera,
+                        Random.Range(visibleBounds.min.y + fishExtents.y, visibleBounds.max.y - fishExtents.y));
+                    break;
+                case 1:
+                    position = new Vector2(
+                        visibleBounds.max.x + fishExtents.x + spawnDistanceOutsideCamera,
+                        Random.Range(visibleBounds.min.y + fishExtents.y, visibleBounds.max.y - fishExtents.y));
+                    break;
+                case 2:
+                    position = new Vector2(
+                        Random.Range(visibleBounds.min.x + fishExtents.x, visibleBounds.max.x - fishExtents.x),
+                        visibleBounds.min.y - fishExtents.y - spawnDistanceOutsideCamera);
+                    break;
+                default:
+                    position = new Vector2(
+                        Random.Range(visibleBounds.min.x + fishExtents.x, visibleBounds.max.x - fishExtents.x),
+                        visibleBounds.max.y + fishExtents.y + spawnDistanceOutsideCamera);
+                    break;
+            }
 
             if (player != null
                 && player.IsAlive
                 && ((Vector2)player.transform.position - position).sqrMagnitude
-                    < minimumDistanceFromPlayer * minimumDistanceFromPlayer)
+                    < playerDistance * playerDistance)
             {
                 continue;
             }
 
             int overlapCount = Physics2D.OverlapCircle(
                 position,
-                minimumSeparationRadius,
+                overlapRadius,
                 contactFilter,
                 nearbyColliders);
-            if (overlapCount == 0)
+            bool blocked = false;
+            for (int i = 0; i < overlapCount; i++)
+            {
+                Collider2D nearbyCollider = nearbyColliders[i];
+                if (nearbyCollider != null && !ArenaBoundary.IsBoundaryCollider(nearbyCollider))
+                {
+                    blocked = true;
+                    break;
+                }
+            }
+
+            if (!blocked)
             {
                 return true;
             }
         }
 
         position = Vector2.zero;
+        target = Vector2.zero;
         return false;
     }
 
-    private bool TryGetVisibleSpawnArea(out Vector2 minimum, out Vector2 maximum)
+    private static Vector2 GetPrefabHalfExtents(GameObject prefab)
     {
-        minimum = spawnAreaMinimum;
-        maximum = spawnAreaMaximum;
+        SpriteRenderer spriteRenderer = prefab.GetComponent<SpriteRenderer>();
+        Vector3 lossyScale = prefab.transform.lossyScale;
+        Vector2 scale = new Vector2(Mathf.Abs(lossyScale.x), Mathf.Abs(lossyScale.y));
+        Vector2 extents = Vector2.Scale(spriteRenderer.sprite.bounds.extents, scale);
+        Collider2D fishCollider = prefab.GetComponent<Collider2D>();
+        Vector2 colliderExtents = Vector2.zero;
 
-        if (!FishMovement.TryGetVisibleBounds(mainCamera, out Bounds visibleBounds))
+        if (fishCollider is CircleCollider2D circleCollider)
         {
-            return false;
+            colliderExtents = new Vector2(
+                circleCollider.radius * scale.x,
+                circleCollider.radius * scale.y);
+        }
+        else if (fishCollider is BoxCollider2D boxCollider)
+        {
+            colliderExtents = Vector2.Scale(boxCollider.size * 0.5f, scale);
+        }
+        else if (fishCollider is CapsuleCollider2D capsuleCollider)
+        {
+            colliderExtents = Vector2.Scale(capsuleCollider.size * 0.5f, scale);
         }
 
-        Vector2 padding = Vector2.one * (minimumSeparationRadius + 0.1f);
-        minimum = Vector2.Max(minimum, (Vector2)visibleBounds.min + padding);
-        maximum = Vector2.Min(maximum, (Vector2)visibleBounds.max - padding);
-        return minimum.x < maximum.x && minimum.y < maximum.y;
+        Vector2 colliderOffset = Vector2.Scale(fishCollider.offset, scale);
+        colliderExtents += new Vector2(Mathf.Abs(colliderOffset.x), Mathf.Abs(colliderOffset.y));
+        return Vector2.Max(extents, colliderExtents);
+    }
+
+    private int GetTotalSpawnWeight()
+    {
+        return tier1SpawnWeight
+            + tier2SpawnWeight
+            + tier3SpawnWeight
+            + tier4SpawnWeight
+            + tier5SpawnWeight
+            + tier6SpawnWeight;
     }
 
     private void TrackExistingFish()
