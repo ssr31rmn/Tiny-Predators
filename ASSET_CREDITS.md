@@ -4,7 +4,7 @@ Dokumen ini mencatat sumber dan status lisensi aset visual yang digunakan pada p
 
 | Aset | Lokasi | Penggunaan | Sumber / Lisensi |
 |---|---|---|---|
-| Fish sprites (`fish_*.png`) | `Assets/Sprites/Fish/` & `Assets/Sprites/Player/fish_red_outline.png` | Sprite Player (`fish_red_outline`), Small Fish (`fish_blue_outline`), Medium Fish (`fish_orange_outline`), Predator (`fish_grey_long_a_outline`) | Kenney (Fish Pack) — CC0 1.0 Universal (Public Domain) |
-| Underwater background (`aaa-game-art-studio-image-5.jpg`) | `Assets/Sprites/Environment/aaa-game-art-studio-image-5.jpg` | Background arena bawah laut (`UnderwaterBackground`) | Aset gratis eksternal (AAA Game Art Studio) — verifikasi atribusi/lisensi sebelum distribusi publik |
-| Placeholder (`PlayerPlaceholder.png`) | `Assets/Sprites/Player/PlayerPlaceholder.png` | Aset placeholder internal awal (tidak lagi dipakai di `Player.prefab`) | Internal tim Tiny Predators |
+| Player sprite (`fish_red_outline.png`) | `Assets/Sprites/Player/fish_red_outline.png` | Karakter Player | Kenney (Fish Pack) — CC0 1.0 Universal (Public Domain) |
+| Tier fish sheets and animation frames | `Assets/Sprites/Fish/` and `Assets/Sprites/Fish/AnimationFrames/` | Enam tier musuh/mangsa (sarden, damsel, kepe-kepe, buntal, tuna, killer whale) | Dibuat tim proyek dengan Google Gemini; tinjau ketentuan layanan yang berlaku sebelum distribusi |
+| Background bawah laut (`Undersea_Background.jpeg`) | `Assets/Sprites/Environment/Undersea_Background.jpeg` | Background prototipe (`UnderwaterBackground`) | Dibuat tim proyek dengan Google Gemini; tinjau ketentuan layanan yang berlaku sebelum distribusi |
 | Ambient Bubbles | Procedural (`Assets/Scripts/Gameplay/UnderwaterAmbience.cs`) | Dekorasi gelembung bawah laut non-kolisi | Dibuat secara prosedural di runtime oleh tim |

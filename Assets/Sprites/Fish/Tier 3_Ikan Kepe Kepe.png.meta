@@ -1,0 +1,366 @@
+fileFormatVersion: 2
+guid: fc37f270c4fc6f84e9a2d5f059d390b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4561604245031739382
+    second: Tier 3_Ikan Kepe Kepe_0
+  - first:
+      213: 2240297714628197085
+    second: Tier 3_Ikan Kepe Kepe_1
+  - first:
+      213: -2750082213085070622
+    second: Tier 3_Ikan Kepe Kepe_2
+  - first:
+      213: -655990710470243352
+    second: Tier 3_Ikan Kepe Kepe_3
+  - first:
+      213: -4158621505887638265
+    second: Tier 3_Ikan Kepe Kepe_4
+  - first:
+      213: -4023834221421508253
+    second: Tier 3_Ikan Kepe Kepe_5
+  - first:
+      213: -485457752066560313
+    second: Tier 3_Ikan Kepe Kepe_6
+  - first:
+      213: -1105676209341128952
+    second: Tier 3_Ikan Kepe Kepe_7
+  - first:
+      213: 7457423468115030672
+    second: Tier 3_Ikan Kepe Kepe_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 429
+        width: 285
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffd70774e21e4f30800000000000000
+      internalID: 4561604245031739382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_1
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 630
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda788fd6e2271f10800000000000000
+      internalID: 2240297714628197085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_2
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 429
+        width: 273
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eab1f93cceb5d9d0800000000000000
+      internalID: -2750082213085070622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_3
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 428
+        width: 282
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb0776ace375e6f0800000000000000
+      internalID: -655990710470243352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_4
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 634
+        width: 51
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d644216cb9946c0800000000000000
+      internalID: -4158621505887638265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_5
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 429
+        width: 288
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3694c1548187828c0800000000000000
+      internalID: -4023834221421508253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 104
+        width: 284
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ceec9e1fbe4349f0800000000000000
+      internalID: -485457752066560313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_7
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 106
+        width: 288
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f1f918859d7a0f0800000000000000
+      internalID: -1105676209341128952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tier 3_Ikan Kepe Kepe_8
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 109
+        width: 289
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09278a412271e7760800000000000000
+      internalID: 7457423468115030672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tier 3_Ikan Kepe Kepe_0: 4561604245031739382
+      Tier 3_Ikan Kepe Kepe_1: 2240297714628197085
+      Tier 3_Ikan Kepe Kepe_2: -2750082213085070622
+      Tier 3_Ikan Kepe Kepe_3: -655990710470243352
+      Tier 3_Ikan Kepe Kepe_4: -4158621505887638265
+      Tier 3_Ikan Kepe Kepe_5: -4023834221421508253
+      Tier 3_Ikan Kepe Kepe_6: -485457752066560313
+      Tier 3_Ikan Kepe Kepe_7: -1105676209341128952
+      Tier 3_Ikan Kepe Kepe_8: 7457423468115030672
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
